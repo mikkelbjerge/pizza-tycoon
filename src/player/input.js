@@ -14,7 +14,7 @@ export function createInput(canvas, joystick, knob, runButton) {
   joystick.addEventListener('pointermove', e=>{ if(e.pointerId===pointer)joystickMove(e); });
   for(const event of ['pointerup','pointercancel','lostpointercapture']) joystick.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;x=y=0;knob.style.transform='';}});
   canvas.addEventListener('pointerdown',e=>{ if(cameraPointer!==null)return; cameraPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(cameraPointer); });
-  canvas.addEventListener('pointermove',e=>{if(e.pointerId===cameraPointer){yaw+=(lastX-e.clientX)*.006;pitch+=(e.clientY-lastY)*.003;lastX=e.clientX;lastY=e.clientY;}});
+  canvas.addEventListener('pointermove',e=>{if(e.pointerId===cameraPointer){const horizontal=e.clientX-lastX;yaw+=(e.pointerType==='touch'?-horizontal:horizontal)*.006;pitch+=(e.clientY-lastY)*.003;lastX=e.clientX;lastY=e.clientY;}});
   for(const event of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(event,e=>{if(e.pointerId===cameraPointer)cameraPointer=null;});
   window.addEventListener('keydown', e=>{
     if(e.target instanceof HTMLButtonElement && ['Enter',' '].includes(e.key))return;
@@ -28,7 +28,7 @@ export function createInput(canvas, joystick, knob, runButton) {
     const k=(...names)=>names.some(n=>keys.has(n))?1:0;
     const dx=x+k('d','arrowright')-k('a','arrowleft'), dy=y+k('w','arrowup')-k('s','arrowdown');
     const norm=Math.max(1,Math.hypot(dx,dy));
-    const result={ x:dx/norm,y:dy/norm,yaw:yaw+(k('q')-k('r'))*dt*1.6,pitch,run:running||keys.has('shift'),interact };
+    const result={ x:dx/norm,y:dy/norm,yaw:yaw+(k('r')-k('q'))*dt*1.6,pitch,run:running||keys.has('shift'),interact };
     yaw=pitch=0;interact=false;return result;
   } };
 }
