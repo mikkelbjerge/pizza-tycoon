@@ -3,7 +3,8 @@ import { NullEngine } from '@babylonjs/core/Engines/nullEngine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createWorld } from '../src/world/world.js';
 import { createPlayer, distance } from '../src/player/player.js';
-import { customers } from '../src/config/content.js';
+import { customers, streets } from '../src/config/content.js';
+import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 
 describe('Babylon world and movement', () => {
   it('walks, mounts the nearby bike, rides, brakes and dismounts', () => {
@@ -70,24 +71,61 @@ it('batches static decorations and animates upgrades and wheels without moving c
   scene.dispose();engine.dispose();
 });
 
-it('keeps every house and its roof clear of the street grid and its delivery marker usable',()=>{
+it('keeps every rotated house and its roof clear of the street grid and its delivery marker usable',()=>{
   const engine=new NullEngine(),scene=new Scene(engine);
   const world=createWorld(scene),houses=scene.meshes.filter(m=>m.name==='house');
   expect(houses.length).toBe(customers.length);
   for(const customer of customers){
-    const house=houses.find(m=>m.position.x===customer.x&&Math.abs(m.position.z-customer.z-4.8)<.001);
+    const house=houses.find(m=>m.position.x===customer.houseX&&m.position.z===customer.houseZ);
     expect(house).toBeDefined();
-    for(const centre of [-30,0,30]){
-      // Include roof overhang, not just the wall collision volume.
-      expect(Math.abs(house.position.x-centre)).toBeGreaterThanOrEqual(3.5+4.1);
-      expect(Math.abs(house.position.z-centre)).toBeGreaterThanOrEqual(3.5+3.35);
+    for(const centre of streets.centres){
+      // Rotate the roof overhang along with the house.
+      const roofX=customer.front.dx?3.35:4.1,roofZ=customer.front.dx?4.1:3.35;
+      expect(Math.abs(house.position.x-centre)).toBeGreaterThanOrEqual(streets.width/2+roofX);
+      expect(Math.abs(house.position.z-centre)).toBeGreaterThanOrEqual(streets.width/2+roofZ);
+      expect(Math.abs(customer.x-centre)).toBeGreaterThan(streets.width/2);
+      expect(Math.abs(customer.z-centre)).toBeGreaterThan(streets.width/2);
     }
     world.setDestination(customer);
     expect(world.marker.position.x).toBe(customer.x);
     expect(world.marker.position.z).toBe(customer.z);
     for(const other of houses){
-      expect(Math.abs(other.position.x-customer.x)>3.5||Math.abs(other.position.z-customer.z)>3).toBe(true);
+      other.computeWorldMatrix(true);
+      const {minimumWorld:min,maximumWorld:max}=other.getBoundingInfo().boundingBox;
+      expect(customer.x<min.x||customer.x>max.x||customer.z<min.z||customer.z>max.z).toBe(true);
     }
+  }
+  scene.dispose();engine.dispose();
+});
+
+it('faces every physical door toward the nearest sidewalk and connects the entrance with a path',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  createWorld(scene);
+  // Decoration is batched by material. Recover each box centre from its 24 vertices.
+  function boxCentres(shade){
+    const mesh=scene.meshes.find(m=>m.material?.name===shade);
+    const matrix=mesh.computeWorldMatrix(true),positions=mesh.getVerticesData('position');
+    const centres=[];
+    for(let i=0;i<positions.length;i+=72){
+      const p=Vector3.Zero();
+      for(let j=i;j<i+72;j+=3)p.addInPlace(Vector3.TransformCoordinates(Vector3.FromArray(positions,j),matrix));
+      centres.push(p.scale(1/24));
+    }
+    return centres;
+  }
+  const doors=boxCentres('#655347'),paths=boxCentres('#c7c6bb');
+  expect(doors.length).toBe(customers.length);
+  for(const c of customers){
+    const {dx,dz,distance:frontDistance}=c.front;
+    const nearest=Math.min(...streets.centres.flatMap(n=>[Math.abs(n-c.houseX),Math.abs(n-c.houseZ)]));
+    expect(frontDistance).toBe(nearest);
+    const door=new Vector3(c.houseX+dx*3.13,1,c.houseZ+dz*3.13);
+    expect(doors.some(p=>Vector3.Distance(door,p)<.01)).toBe(true);
+    const pathEnd=frontDistance-streets.sidewalkWidth/2+.05;
+    const mid=(3.05+pathEnd)/2;
+    const path=new Vector3(c.houseX+dx*mid,.045,c.houseZ+dz*mid);
+    expect(paths.some(p=>Vector3.Distance(path,p)<.01)).toBe(true);
+    expect((c.x-c.houseX)*dx+(c.z-c.houseZ)*dz).toBeGreaterThan(3.13);
   }
   scene.dispose();engine.dispose();
 });

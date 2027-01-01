@@ -21,16 +21,27 @@ export const toppings = [
   { id: 'pepper', label: 'Pepper', icon: '🫑', day: 12 },
   { id: 'olives', label: 'Olives', icon: '🫒', premium: true }
 ];
-// Houses sit 4.8 units behind their delivery marker, clear of the street grid.
+// Shared street layout and house entrances. x/z on customers remain delivery coordinates.
+export const streets = {centres:[-30,0,30], width:7, sidewalkWidth:9.1};
+function customer(id,name,houseX,houseZ,color,day) {
+  const candidates=streets.centres.flatMap(centre=>[
+    {dx:Math.sign(centre-houseX),dz:0,distance:Math.abs(centre-houseX)},
+    {dx:0,dz:Math.sign(centre-houseZ),distance:Math.abs(centre-houseZ)}
+  ]).sort((a,b)=>a.distance-b.distance);
+  const front=candidates[0];
+  const offset=Math.min(4.8,front.distance-(streets.width+streets.sidewalkWidth)/4);
+  return {id,name,houseX,houseZ,color,day,front,
+    x:houseX+front.dx*offset,z:houseZ+front.dz*offset};
+}
 export const customers = [
-  { id: 'blue', name: 'Blue House', x: 16, z: -15, color: '#58a8ff', day: 1 },
-  { id: 'green', name: 'Green House', x: 9, z: 17, color: '#73d49c', day: 1 },
-  { id: 'yellow', name: 'Yellow House', x: -22, z: 15, color: '#f5bc51', day: 1 },
-  { id: 'pink', name: 'Pink House', x: -11, z: 17.2, color: '#d99e8e', day: 4 },
-  { id: 'cream', name: 'Cream House', x: 18, z: 7.2, color: '#e0c49b', day: 8 },
-  { id: 'teal', name: 'Teal House', x: -14, z: -26.3, color: '#95b9c9', day: 12 },
-  { id: 'purple', name: 'Purple House', x: 15, z: -27.8, color: '#d0a6d9', day: 14 },
-  { id: 'orange', name: 'Orange House', x: -22, z: -19.8, color: '#edc879', day: 17 }
+  customer('blue','Blue House',16,-10.2,'#58a8ff',1),
+  customer('green','Green House',9,21.8,'#73d49c',1),
+  customer('yellow','Yellow House',-22,19.8,'#f5bc51',1),
+  customer('pink','Pink House',-11,22,'#d99e8e',4),
+  customer('cream','Cream House',18,12,'#e0c49b',8),
+  customer('teal','Teal House',-14,-21.5,'#95b9c9',12),
+  customer('purple','Purple House',15,-21.7,'#d0a6d9',14),
+  customer('orange','Orange House',-22,-15,'#edc879',17)
 ];
 export const shop = { x: -12, z: -9, bikeX: -7, bikeZ: -3 };
 export const vehicles = {
