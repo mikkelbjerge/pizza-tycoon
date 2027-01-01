@@ -43,7 +43,8 @@ export function createBicycle(world) {
   colored(scooter,'scooter deck',0,.59,0,.62,.22,1.75);
   colored(scooter,'scooter front',0,.9,.65,.5,.75,.35);
   box('scooter seat',0,1.12,-.34,.5,.15,.65,'#323c46',false,scooter);
-  box('handlebar',0,1.27,.68,.85,.13,.15,'#323c46',false,scooter);
+  box('scooter steering column',0,1.31,.51,.13,.36,.13,'#323c46',false,scooter).rotation.x=-.9;
+  box('handlebar',0,1.42,.37,.85,.13,.15,'#323c46',false,scooter);
   box('pizza box',0,1,-.85,.7,.42,.6,'#f7d097',false,scooter);
   wheels(car,[[-.83,-.95],[.83,-.95],[-.83,.95],[.83,.95]],.72);
   colored(car,'car body',0,.62,0,1.65,.62,2.75);

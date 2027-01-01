@@ -24,11 +24,14 @@ export function createPlayer(world) {
   box('cap',0,1.91,0,.58,.17,.53,'#d94e39',false,avatar);
   box('cap brim',0,1.85,.29,.45,.065,.24,'#d94e39',false,avatar);
   box('cap badge',0,1.94,.27,.15,.1,.02,'#fff0d6',false,avatar);
+  const knees=[];
   const legs=[-.17,.17].map(x=>{
     const leg=new TransformNode('hip',scene);leg.parent=avatar;leg.position.set(x,.76,0);
-    box('trousers',0,-.29,0,.25,.57,.27,'#35566b',false,leg);
-    box('shoe',0,-.64,.045,.28,.18,.38,'#3f424b',false,leg);
-    box('sole',0,-.72,.045,.29,.045,.39,'#f3e5cb',false,leg);return leg;
+    const knee=new TransformNode('knee',scene);knee.parent=leg;knee.position.y=-.32;knees.push(knee);
+    box('thigh',0,-.15,0,.25,.32,.27,'#35566b',false,leg);
+    box('lower leg',0,-.13,0,.25,.31,.27,'#35566b',false,knee);
+    box('shoe',0,-.32,.045,.28,.18,.38,'#3f424b',false,knee);
+    box('sole',0,-.4,.045,.29,.045,.39,'#f3e5cb',false,knee);return leg;
   });
   const arms=[-.43,.43].map(x=>{
     const arm=new TransformNode('shoulder',scene);arm.parent=avatar;arm.position.set(x,1.27,0);
@@ -42,7 +45,12 @@ export function createPlayer(world) {
   let currentVehicle='rusty',firstPerson=false,mounted=false,speed=0,heading=0,collisionCooldown=0,walkCycle=0;
   function sync() {
     avatar.setEnabled(!firstPerson&&!(mounted&&currentVehicle==='car'));
-    avatar.position.set(body.position.x, mounted ? .46 : (Math.abs(Math.sin(walkCycle))*Math.min(speed,.6)*.07),body.position.z);
+    const scooter=mounted&&vehicles[currentVehicle].type==='scooter';
+    // The scooter saddle is behind its wheelbase centre; feet rest on the deck.
+    const seatOffset=scooter?-.34:0;
+    avatar.position.set(body.position.x+Math.sin(heading)*seatOffset,
+      scooter ? .44 : mounted ? .46 : Math.abs(Math.sin(walkCycle))*Math.min(speed,.6)*.07,
+      body.position.z+Math.cos(heading)*seatOffset);
     avatar.rotation.y=heading;
     if(mounted){bike.root.position.set(body.position.x,0,body.position.z);bike.root.rotation.y=heading;}
   }
@@ -77,9 +85,17 @@ export function createPlayer(world) {
         speed*=.35;collisionCooldown=.85;onCollision();
       }
       walkCycle+=dt*speed*3;
-      legs.forEach((m,i)=>m.rotation.x=mounted?-.65+Math.sin(walkCycle*1.35+i*Math.PI)*Math.min(.3,speed*.045):Math.sin(walkCycle+i*Math.PI)*Math.min(.65,speed*.2));
-      arms.forEach((m,i)=>m.rotation.x=mounted?-1.05:-legs[i].rotation.x);
-      torso.rotation.x=mounted ? .18 : 0;
+      const scooter=mounted&&config.type==='scooter';
+      legs.forEach((m,i)=>{
+        m.rotation.x=scooter ? -1.32 : mounted ? -.65+Math.sin(walkCycle*1.35+i*Math.PI)*Math.min(.3,speed*.045) : Math.sin(walkCycle+i*Math.PI)*Math.min(.65,speed*.2);
+        knees[i].rotation.x=scooter?1.32:0;
+      });
+      arms.forEach((m,i)=>{
+        m.position.z=scooter ? .18 : 0;
+        m.position.y=scooter?1.23:1.27;
+        m.rotation.x=scooter?-1.12:mounted?-1.05:-legs[i].rotation.x;
+      });
+      torso.rotation.x=scooter ? 0 : mounted ? .18 : 0;
       bike.animate(mounted?step:0);
       sync();
     }

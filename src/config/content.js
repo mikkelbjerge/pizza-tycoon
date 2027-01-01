@@ -21,15 +21,16 @@ export const toppings = [
   { id: 'pepper', label: 'Pepper', icon: '🫑', day: 12 },
   { id: 'olives', label: 'Olives', icon: '🫒', premium: true }
 ];
+// Houses sit 4.8 units behind their delivery marker, clear of the street grid.
 export const customers = [
-  { id: 'blue', name: 'Blue House', x: 16, z: -7, color: '#58a8ff', day: 1 },
-  { id: 'green', name: 'Green House', x: 15, z: 23, color: '#73d49c', day: 1 },
-  { id: 'yellow', name: 'Yellow House', x: -23, z: 15, color: '#f5bc51', day: 1 },
+  { id: 'blue', name: 'Blue House', x: 16, z: -15, color: '#58a8ff', day: 1 },
+  { id: 'green', name: 'Green House', x: 9, z: 17, color: '#73d49c', day: 1 },
+  { id: 'yellow', name: 'Yellow House', x: -22, z: 15, color: '#f5bc51', day: 1 },
   { id: 'pink', name: 'Pink House', x: -11, z: 17.2, color: '#d99e8e', day: 4 },
   { id: 'cream', name: 'Cream House', x: 18, z: 7.2, color: '#e0c49b', day: 8 },
-  { id: 'teal', name: 'Teal House', x: -14, z: -28.8, color: '#95b9c9', day: 12 },
+  { id: 'teal', name: 'Teal House', x: -14, z: -26.3, color: '#95b9c9', day: 12 },
   { id: 'purple', name: 'Purple House', x: 15, z: -27.8, color: '#d0a6d9', day: 14 },
-  { id: 'orange', name: 'Orange House', x: -23, z: -19.8, color: '#edc879', day: 17 }
+  { id: 'orange', name: 'Orange House', x: -22, z: -19.8, color: '#edc879', day: 17 }
 ];
 export const shop = { x: -12, z: -9, bikeX: -7, bikeZ: -3 };
 export const vehicles = {

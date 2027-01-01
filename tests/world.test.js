@@ -3,6 +3,7 @@ import { NullEngine } from '@babylonjs/core/Engines/nullEngine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createWorld } from '../src/world/world.js';
 import { createPlayer, distance } from '../src/player/player.js';
+import { customers } from '../src/config/content.js';
 
 describe('Babylon world and movement', () => {
   it('walks, mounts the nearby bike, rides, brakes and dismounts', () => {
@@ -66,5 +67,62 @@ it('batches static decorations and animates upgrades and wheels without moving c
   expect(axle.rotation.x).not.toBe(0);
   player.setFirstPerson(true);expect(scene.getTransformNodeByName('avatar').isEnabled()).toBe(false);
   player.setFirstPerson(false);expect(scene.getTransformNodeByName('avatar').isEnabled()).toBe(true);
+  scene.dispose();engine.dispose();
+});
+
+it('keeps every house and its roof clear of the street grid and its delivery marker usable',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  const world=createWorld(scene),houses=scene.meshes.filter(m=>m.name==='house');
+  expect(houses.length).toBe(customers.length);
+  for(const customer of customers){
+    const house=houses.find(m=>m.position.x===customer.x&&Math.abs(m.position.z-customer.z-4.8)<.001);
+    expect(house).toBeDefined();
+    for(const centre of [-30,0,30]){
+      // Include roof overhang, not just the wall collision volume.
+      expect(Math.abs(house.position.x-centre)).toBeGreaterThanOrEqual(3.5+4.1);
+      expect(Math.abs(house.position.z-centre)).toBeGreaterThanOrEqual(3.5+3.35);
+    }
+    world.setDestination(customer);
+    expect(world.marker.position.x).toBe(customer.x);
+    expect(world.marker.position.z).toBe(customer.z);
+    for(const other of houses){
+      expect(Math.abs(other.position.x-customer.x)>3.5||Math.abs(other.position.z-customer.z)>3).toBe(true);
+    }
+  }
+  scene.dispose();engine.dispose();
+});
+
+it('keeps a seated scooter rider still while the wheels turn, then restores walking and cycling',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  scene.collisionsEnabled=true;
+  const world=createWorld(scene),player=createPlayer(world);
+  scene.meshes.forEach(m=>m.computeWorldMatrix(true));
+  const move={x:1,y:0,run:false},neutral={x:0,y:0,run:false};
+  for(let i=0;i<78;i++)player.update(1/60,move,0,'rusty',()=>{});
+  player.setVehicle('scooter');
+  expect(player.toggleMount()).toBe(true);
+  const hips=scene.transformNodes.filter(n=>n.name==='hip');
+  const knees=scene.transformNodes.filter(n=>n.name==='knee');
+  const axle=scene.transformNodes.find(n=>n.name==='wheel axle'&&n.parent.name==='scooter model');
+  const avatar=scene.getTransformNodeByName('avatar');
+  player.update(1/60,neutral,0,'scooter',()=>{});
+  const pose=hips.map(h=>h.rotation.x),kneePose=knees.map(k=>k.rotation.x);
+  expect(pose).toEqual([-1.32,-1.32]);expect(kneePose).toEqual([1.32,1.32]);
+  const start=player.position.clone();
+  for(let i=0;i<60;i++){
+    player.update(1/60,move,0,'scooter',()=>{});
+    expect(hips.map(h=>h.rotation.x)).toEqual(pose);
+    expect(knees.map(k=>k.rotation.x)).toEqual(kneePose);
+  }
+  expect(distance(player.position,start)).toBeGreaterThan(1);
+  expect(axle.rotation.x).not.toBe(0);
+  expect(distance(avatar.position,player.bikePosition)).toBeCloseTo(.34);
+  expect(player.toggleMount()).toBe(true);
+  player.update(1/60,neutral,0,'scooter',()=>{});
+  expect(knees.every(k=>k.rotation.x===0)).toBe(true);
+  player.setVehicle('rusty');
+  expect(player.toggleMount()).toBe(true);
+  for(let i=0;i<45;i++)player.update(1/60,move,0,'rusty',()=>{});
+  expect(hips[0].rotation.x).not.toBeCloseTo(hips[1].rotation.x,3);
   scene.dispose();engine.dispose();
 });

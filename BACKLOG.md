@@ -61,6 +61,6 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 
 - [x] Replace pizza-baking placeholders with original illustrated dough, sauces and toppings (shared order/ingredient icons, deterministic spread across the pizza and layered cheese). Recipe matching, baking and game rules unchanged. Automated art tests pass.\n- [ ] Verify updated pizza graphics on physical iPad.
 
-## Future backlog (not MVP)
+- [x] Correct houses encroaching on roads (Blue, Green, Teal and Yellow/Orange roof overhangs); retain reachable delivery markers.\n- [x] Motor scooter has a seated non-pedalling pose, feet on the deck; bicycle animation unchanged.\n- [ ] Verify house clearance and scooter pose in the deployed iPad build.\n\n## Future backlog (not MVP)
 
 World expansion and side missions; character customisation; additional vehicles, ingredients and shop upgrades; progressive operating costs/inventory; optional employee automation. Prioritise from playtesting rather than designing or implementing now.
