@@ -1,0 +1,63 @@
+# Pizza Tycoon — technical design
+
+## Approved stack
+
+- **Runtime:** Single-player browser application, iPad Safari, landscape, WebGL 2.
+- **Engine:** Babylon.js for 3D rendering, cameras, animation and built-in collision detection; simplified kinematic movement.
+- **Language/UI:** JavaScript ES modules, HTML, CSS.
+- **Tooling:** npm, Vite, Vitest, Git and GitHub.
+- **Assets:** Low-poly models, glTF/GLB for imported 3D assets.
+- **Persistence:** LocalStorage, one local save slot.
+- **Distribution:** GitHub Pages; installable PWA with offline play after initial caching.
+
+Choose and verify dependency versions at project setup; pin via the lockfile. No backend, database, accounts, multiplayer infrastructure, TypeScript, React, dedicated physics engine or complex entity-component system.
+
+## Architecture
+
+A modular client-side application in a single deployment. A game controller coordinates gameplay; the world and UI present state and send player actions. Keep business rules independent of Babylon.js and browser APIs where practical. The rendering layer owns transient engine objects, not authoritative business state. Prefer engine capabilities and simple functions over custom infrastructure.
+
+### Intended structure
+
+Introduce files and directories only as needed.
+
+```text
+pizza-tycoon/
+  AGENTS.md
+  GAME.md
+  ARCHITECTURE.md
+  BACKLOG.md
+  package.json
+  index.html
+  public/assets/
+  src/
+    main.js       # bootstrap
+    game/        # controller and shared gameplay state
+    world/       # scene, neighbourhood, collision geometry
+    player/      # character movement, touch input, camera
+    vehicles/    # mounting, vehicle movement
+    pizza/       # ingredients, orders, preparation
+    delivery/    # destination, timer, condition, rewards
+    progression/ # economy, days, milestones, achievements
+    persistence/ # save/load adapter
+    ui/          # HUD and activity interfaces
+    config/      # declarative game content and tuning
+  tests/         # domain-focused automated tests
+```
+
+## State and configuration
+
+- **Persistent:** Coins, current day, completed orders (daily and lifetime), purchased upgrades, unlocked ingredients, achievement progress and selected vehicle.
+- **Transient:** Character position, camera orientation, movement speed, collisions, active order/pizza, timer, pizza condition and animations.
+- Save automatically after successful delivery, purchase, achievement unlock and day transition. Interrupted deliveries restart; do not award duplicate coins or duplicate order completion.
+- Keep save/load isolated. Use a simple versioned save format; handle absent or invalid saves safely.
+- Define vehicle attributes, ingredients, order content, rewards, days, milestones, achievements and upgrade requirements in configuration rather than hardcoding them into UI or engine code.
+- Fixed isometric shop-management camera and close-up preparation camera; third-person movement camera with virtual joystick (left) and manual drag rotation (right). Support desktop controls for development.
+
+## Quality constraints
+
+- Target 60 FPS; minimum acceptable 30 FPS on the target iPad during normal gameplay.
+- Use low-poly reusable geometry, simple lighting, limited shadows, minimal textures and simplified collision shapes.
+- Touch-first controls, landscape layout, readable HUD and no page scrolling during gameplay.
+- No tracking or external analytics. Cache required assets locally for offline release.
+- Unit-test game rules and state transitions with Vitest; manually test touch, camera, collisions, gameplay and performance on the physical iPad.
+- Validate a deployed build early, before producing assets or extending gameplay.
