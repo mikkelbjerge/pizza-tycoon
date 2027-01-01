@@ -59,7 +59,7 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 
 ## Post-release polish — accepted minor issue
 
-- [ ] Replace remaining placeholder graphics in the pizza-baking mini-game with original, consistent stylised pizza/ingredient artwork and clear visual feedback. Preserve the approved recipe matching, baking interaction and game rules. Verify on iPad. Non-blocking; implementation not yet authorised.
+- [x] Replace pizza-baking placeholders with original illustrated dough, sauces and toppings (shared order/ingredient icons, deterministic spread across the pizza and layered cheese). Recipe matching, baking and game rules unchanged. Automated art tests pass.\n- [ ] Verify updated pizza graphics on physical iPad.
 
 ## Future backlog (not MVP)
 

@@ -1,3 +1,4 @@
+import { paintPizza, paintIngredient } from './pizza-art.js';
 import { doughs, sauces, toppings, upgrades, rules, vehicles, availableIngredients } from '../config/content.js';
 const $=id=>document.getElementById(id);
 const allIngredients=[...doughs,...sauces,...toppings];
@@ -5,7 +6,17 @@ const ingredient=id=>allIngredients.find(i=>i.id===id);
 export function createUI(game, onChange, onModal, settings, feedback) {
   let open=false, mode=null, toastTimer;
   const panel=$('panel');
-  const iconLabel=id=>{const i=ingredient(id);return i.icon+' '+i.label;};
+  const thumbnails=new Map();
+  function icon(id){
+    if(!thumbnails.has(id)){
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+      const ctx=canvas.getContext('2d');
+      if(!ctx)return ingredient(id).icon;
+      paintIngredient(ctx,id);thumbnails.set(id,canvas.toDataURL('image/png'));
+    }
+    return '<img class="ingredient-art" src="'+thumbnails.get(id)+'" alt="" aria-hidden="true">';
+  }
+  const iconLabel=id=>icon(id)+ingredient(id).label;
   function show(title,contents,view='shop') {
     mode=view;
     open=true; $('overlay').hidden=false; onModal(true);
@@ -87,20 +98,18 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   }
   function pizzaPanel(){
     const order=game.order, selection={dough:null,sauce:null,toppings:[]};
-    const options=(label,items,field)=>'<div class="choice-group"><h3>'+label+'</h3><div class="ingredients">'+items.map(i=>'<button class="ingredient" data-field="'+field+'" data-id="'+i.id+'" aria-pressed="false"><b>'+i.icon+'</b>'+i.label+'</button>').join('')+'</div></div>';
+    const options=(label,items,field)=>'<div class="choice-group"><h3>'+label+'</h3><div class="ingredients">'+items.map(i=>'<button class="ingredient" data-field="'+field+'" data-id="'+i.id+'" aria-pressed="false">'+icon(i.id)+i.label+'</button>').join('')+'</div></div>';
     show('Make a pizza','<div class="order-card"><h3>Order for '+order.customer.name+'</h3><div class="ingredients">'+[order.dough,order.sauce,...order.toppings].map(id=>'<span class="request">'+iconLabel(id)+'</span>').join('')+'</div></div>'+
-      '<div class="pizza-layout"><div id="pizzaPreview" class="pizza-preview" aria-label="Pizza preview"></div><div>'+options('Dough',availableIngredients(doughs,game.progress),'dough')+options('Sauce',availableIngredients(sauces,game.progress),'sauce')+options('Toppings',availableIngredients(toppings,game.progress),'toppings')+'</div></div><p id="pizzaFeedback" class="note">Match the customer’s order.</p><div class="foot"><button class="secondary" id="backShop">Back</button><button id="bake">Bake pizza 🍕</button></div>','pizza');
+      '<div class="pizza-layout"><canvas id="pizzaPreview" class="pizza-preview" width="640" height="640" role="img" aria-label="Pizza preview"></canvas><div>'+options('Dough',availableIngredients(doughs,game.progress),'dough')+options('Sauce',availableIngredients(sauces,game.progress),'sauce')+options('Toppings',availableIngredients(toppings,game.progress),'toppings')+'</div></div><p id="pizzaFeedback" class="note">Match the customer’s order.</p><div class="foot"><button class="secondary" id="backShop">Back</button><button id="bake">Bake pizza 🍕</button></div>','pizza');
     function refresh(){
       panel.querySelectorAll('[data-field]').forEach(b=>{const value=selection[b.dataset.field];const active=Array.isArray(value)?value.includes(b.dataset.id):value===b.dataset.id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
-      const preview=$('pizzaPreview');preview.classList.toggle('sauced',!!selection.sauce);preview.classList.toggle('thin',selection.dough==='thin');
-      preview.classList.toggle('thick',selection.dough==='thick');
-      preview.dataset.sauce=selection.sauce||'';
-      preview.innerHTML=selection.toppings.map((id,i)=>{
-        const angle=i*2.39996,radius=14+Math.sqrt(i)*6;
-        return '<span style="left:'+(50+Math.cos(angle)*radius)+'%;top:'+(50+Math.sin(angle)*radius)+'%">'+ingredient(id).icon+'</span>';
-      }).join('');
+      const preview=$('pizzaPreview');
+      const ctx=preview.getContext('2d');if(ctx)paintPizza(ctx,selection);
+      const selected=[selection.dough,selection.sauce,...selection.toppings].filter(Boolean).map(id=>ingredient(id).label);
+      preview.setAttribute('aria-label',selected.length?'Pizza with '+selected.join(', '):'Empty pizza base');
     }
     panel.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const {field,id}=b.dataset;if(field==='toppings')selection.toppings=selection.toppings.includes(id)?selection.toppings.filter(t=>t!==id):[...selection.toppings,id];else selection[field]=selection[field]===id?null:id; refresh();});
+    refresh();
     $('backShop').onclick=game.progress.day>=4?orderBoard:shopPanel;
     $('bake').onclick=()=>{if(game.bake(selection)){feedback.play('bake');onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else $('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';};
   }

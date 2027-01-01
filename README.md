@@ -1,6 +1,6 @@
 # Pizza Tycoon
 
-A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. The release adds original low-poly art, animations, sound effects and offline installation. Final iPad acceptance was approved with one minor issue: the pizza-baking mini-game still uses placeholder graphics.
+A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. The release adds original low-poly art, animations, sound effects and offline installation. Final iPad acceptance was approved with one minor visual issue; original pizza/ingredient artwork has since replaced the baking placeholders. iPad verification of the new art is pending.
 
 ## Run locally
 
@@ -39,6 +39,6 @@ In GitHub repository Settings → Pages, select GitHub Actions as the publishing
 4. Saved progress belongs to the browser or installed app storage context. Home Screen installation may start a separate save; do not clear website data. The OS may evict local storage/caches.
 5. For updates, close all running game windows and reopen while online. The next launch uses the new cached build.
 
-The Product Owner completed the final iPad acceptance test and accepted the release with minor visual polish deferred to the backlog. The development server is not an offline build; service workers require HTTPS or localhost.
+The Product Owner completed the final iPad acceptance test and accepted the release with minor visual polish; the pizza artwork update awaits iPad confirmation. The development server is not an offline build; service workers require HTTPS or localhost.
 
 See GAME.md, ARCHITECTURE.md, AGENTS.md and BACKLOG.md for the source of truth.

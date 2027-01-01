@@ -36,14 +36,9 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,3vw,30px)}h3{font-size:17px}
 .order-card{border:2px solid #efdeb6;background:#fff3d4;border-radius:14px;padding:11px}
 .ingredients{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
 .ingredient{padding:7px 10px;background:#e8f0e2;box-shadow:0 2px 0 #b6c8b3;font-size:14px}
-.ingredient b{font-size:20px;margin-right:4px}
 .ingredient.selected{outline:2px solid #388a67}
 .request{display:inline-flex;align-items:center;gap:4px;background:white;border-radius:10px;padding:5px 8px;font-size:13px}
-.pizza-layout{display:grid;grid-template-columns:1fr 1.65fr;gap:16px;align-items:center;margin:14px 0}
-.pizza-preview{width:min(22vw,160px);aspect-ratio:1;border-radius:50%;background:#e8bc78;border:9px solid #d79b55;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #c38947,0 4px 8px #0002;margin:auto;font-size:44px}
-.pizza-preview.sauced{background:#df6547}
-.pizza-preview.thin{border-width:5px}
-.pizza-preview span{position:absolute;font-size:clamp(15px,2.6vw,23px)}
+.pizza-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);gap:16px;align-items:start;margin:14px 0}
 .choice-group{margin-bottom:9px}
 .foot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px;flex-wrap:wrap}
 .upgrade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -56,7 +51,7 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,3vw,30px)}h3{font-size:17px}
 .total{font-size:36px;color:#a86a20;text-align:center}
 #loading{position:absolute;inset:0;background:#e9efdb;display:grid;place-items:center;text-align:center;font-size:24px;padding:30px}
 @media(max-height:500px){#panel{padding:11px 16px}.panel-head{margin-bottom:6px}.pizza-layout{margin:8px 0}.choice-group{margin-bottom:4px}.ingredient{min-height:44px;padding:5px 8px}.ingredients{margin-top:3px}.foot{margin-top:8px}.brand,.stats{padding:7px 10px}#mission,#deliveryStats{top:60px}}
-@media(max-width:600px){.brand{font-size:13px}.stats{gap:7px;padding:8px}.stats span+span{padding-left:7px}#mission{max-width:70%}.actions button{padding:11px 12px}.pizza-layout{grid-template-columns:1fr}.pizza-preview{display:none}.upgrade-grid{grid-template-columns:1fr}.reward-grid{gap:4px}#hint{display:none}}
+@media(max-width:600px){.brand{font-size:13px}.stats{gap:7px;padding:8px}.stats span+span{padding-left:7px}#mission{max-width:70%}.actions button{padding:11px 12px}.pizza-layout{grid-template-columns:1fr}.upgrade-grid{grid-template-columns:1fr}.reward-grid{gap:4px}#hint{display:none}}
 
 .hud-right{display:flex;align-items:center;gap:8px;min-width:0}
 #options{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:8px 12px;min-width:44px;min-height:44px;font-size:clamp(12px,1.8vw,16px)}
@@ -94,14 +89,16 @@ button:focus-visible{outline:3px solid #2a7b67;outline-offset:3px}
 .ingredient{background:#f3e7d0;color:#4e4531;box-shadow:0 2px 0 #d9c6a8}
 .ingredient.selected{background:#b4e2ad;color:#204e3b}
 .order-card{background:#fff0d4}
-.pizza-preview{background:radial-gradient(circle at 35% 30%,#f7d99a,#e6b76c);border-color:#ce8c43;box-shadow:inset 0 0 0 2px #b8783b,0 5px 0 #be8f57,0 10px 20px #58412522}
-.pizza-preview.sauced{background:radial-gradient(circle at 40% 40%,#df6843,#ba3a2a)}
-.pizza-preview[data-sauce="bbq"]{background:radial-gradient(circle,#b97b48,#79432b)}
-.pizza-preview[data-sauce="garlic"]{background:radial-gradient(circle,#fff6d8,#e3c28d)}
-.pizza-preview.thick{border-width:15px}
-.pizza-preview span{transform:translate(-50%,-50%);filter:drop-shadow(0 2px 1px #773d2740)}
 .reward-grid b,.total{color:#9e6124}
 #toast{max-width:min(90vw,540px)}
 #loading{background:#fff1d2;color:#8e3828;font-weight:800}
 @media(min-width:601px){#panel{width:min(720px,94vw)}}
 @media(prefers-reduced-motion:no-preference){#toast:not([hidden]){animation:toast-in .16s ease-out}@keyframes toast-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}}
+
+/* The same original food art is used for order cards, ingredient buttons and pizza. */
+.ingredient,.request{display:inline-flex;align-items:center;gap:5px}
+.ingredient-art{width:30px;height:30px;object-fit:contain;flex:none;pointer-events:none}
+.request .ingredient-art{width:26px;height:26px}
+.pizza-preview{display:block;width:100%;max-width:320px;aspect-ratio:1;height:auto;margin:auto;align-self:start;position:sticky;top:0}
+@media(max-width:600px){.pizza-preview{position:static;width:min(60vw,240px)}}
+@media(max-height:500px) and (min-width:601px){.pizza-preview{max-width:230px}}
