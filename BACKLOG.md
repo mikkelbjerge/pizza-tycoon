@@ -1,6 +1,6 @@
 # Pizza Tycoon — implementation backlog
 
-Milestones 1–7 are authorised. Checked items are implemented. The Product Owner approved the core and expanded gameplay after physical iPad playtests on 2027-01-01. Release-candidate iPad performance and installation verification remain pending.
+Milestones 1–7 are authorised. Checked items are implemented. The Product Owner approved the core and expanded gameplay after physical iPad playtests on 2027-01-01. Final iPad acceptance test completed; release accepted with one non-blocking visual issue (2027-01-01).
 
 ## 1. Project foundation
 
@@ -54,9 +54,12 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Original blocky low-poly scenery, player and vehicle details; static decorative mesh batching.
 - [x] Character and wheel animations, original procedural sound effects with mute option, improved touch interfaces.
 - [x] PWA manifest, original app icons and versioned offline build cache. Automated cache and animation tests pass.
-- [ ] Verify Home Screen installation and offline launch on physical iPad.
-- [ ] Final iPad performance (minimum 30 FPS), controls, regression and playtesting pass.
+- [x] Final iPad acceptance test completed and approved with one minor issue. Individual test measurements were not supplied.
 - **Gate:** Deploy authorised release; playable from iPad Home Screen with saved progress and offline support after installation.
+
+## Post-release polish — accepted minor issue
+
+- [ ] Replace remaining placeholder graphics in the pizza-baking mini-game with original, consistent stylised pizza/ingredient artwork and clear visual feedback. Preserve the approved recipe matching, baking interaction and game rules. Verify on iPad. Non-blocking; implementation not yet authorised.
 
 ## Future backlog (not MVP)
 
