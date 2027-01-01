@@ -1,0 +1,43 @@
+# Pizza Tycoon — game design
+
+## Vision
+
+A single-player, touch-first 3D pizza business game for a seven-year-old, playable on iPad. Start with a modest pizza shop, basic ingredients and a rusty bicycle. Earn coins by preparing and delivering pizzas; grow the business through upgrades, new activities and eventually optional staff automation.
+
+Original, playful, blocky low-poly 3D art inspired by the general aesthetic of Roblox-style tycoon games, without copying existing game assets or designs. Prioritise intuitive controls, visual instructions, short play sessions, forgiving mistakes and quick feedback. No advertising, purchases, tracking or manipulative reward systems.
+
+## Approved gameplay
+
+- **Core loop:** Receive an order → select ingredients → bake → deliver → earn coins → buy upgrades → repeat.
+- **World:** Persistent, freely explorable 3D neighbourhood. The player can enter the shop, walk, run, mount and dismount vehicles. Expand the world through progression.
+- **Interfaces:** One continuous world with dedicated interfaces for orders, cooking, management and upgrades. Fixed isometric shop-management view, close-up preparation view and third-person delivery view.
+- **Controls:** Left-thumb virtual joystick; right-thumb drag rotates the third-person camera. Camera-relative movement. Joystick displacement controls movement speed; releasing it brakes the vehicle. Vehicle-specific maximum speed, acceleration, braking and turning speed.
+- **Pizza:** Customers specify dough, sauce and toppings, shown by ingredient icons. Tap to select ingredients, correct mistakes before baking, then press Bake.
+- **Delivery:** Navigate freely to a marked destination. Collisions affect pizza condition. Guaranteed base reward plus speed and condition bonuses; no delivery timeout or complete failure.
+- **Economy:** One currency (coins). Standard upgrades unlock on day milestones; premium upgrades unlock by completing achievements. Once unlocked, upgrades can be purchased in any order, without mandatory intermediate purchases.
+- **Day cycle:** Morning opens the shop, daytime consists of orders and deliveries, evening summarises results and available upgrades, then progress is saved and the next day begins. Complete at least three orders before closing; additional orders are optional.
+- **Management:** Initially no operating costs or stock management. Introduce greater depth later.
+- **Automation:** Eventually allow optional employees to manage orders, prepare pizzas and deliver; manual activities remain available and rewarding.
+- **Save:** Local single-player progress; no accounts or multiplayer.
+
+## MVP (approved scope)
+
+| Area | Requirements |
+| --- | --- |
+| World | One small neighbourhood, one pizza shop, three customer destinations |
+| Character | One predefined playable character, walking and running, joystick and camera controls, mounting and dismounting |
+| Pizza | Two dough types, one sauce, three toppings, one customer order at a time |
+| Delivery | Rusty bicycle, one upgraded bicycle, destination indicator, collision detection, speed and condition rewards |
+| Progression | Coin balance, three orders required per day, day counter, one milestone-based upgrade, one achievement-based premium upgrade, local saved progress |
+
+Use placeholder geometry during prototype and MVP development. Production art, animation and sound follow in the visual-polish milestone.
+
+## Deferred features
+
+Additional neighbourhoods, side missions, collectibles, interactive locations, clothing and accessories, more ingredients and vehicles, shop expansion, deeper business management and optional employee automation.
+
+Multiplayer is explicitly out of scope, not a planned extension.
+
+## Content to decide and balance during implementation
+
+Exact recipes, order generation, map layout, reward formula, upgrade prices/effects, milestone days, achievement objectives, destination interaction, walking/running controls and camera tuning. Use small configurable values and playtest on iPad. Allocate the standard and premium upgrades without exceeding the approved two-vehicle MVP.
