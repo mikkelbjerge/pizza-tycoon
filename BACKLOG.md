@@ -1,6 +1,6 @@
 # Pizza Tycoon — implementation backlog
 
-Milestones 1–5 are authorised for autonomous implementation. Checked items are implemented; manual verification gates remain pending until tested on the physical iPad. Keep placeholder art until gameplay has been validated.
+Milestones 1–5 are authorised for autonomous implementation. Checked items are implemented. The Product Owner completed a basic physical iPad playtest and approved the core gameplay loop on 2027-01-01. Detailed performance, progression and release verification remain pending.
 
 ## 1. Project foundation
 
@@ -29,7 +29,7 @@ Milestones 1–5 are authorised for autonomous implementation. Checked items are
 - [x] Implement one active customer order, two doughs, one sauce, three toppings, ingredient-icon matching and baking.
 - [x] Implement delivery destination indicator, timer, pizza condition and completion.
 - [x] Calculate guaranteed base reward, speed bonus and condition bonus; prevent duplicate rewards.
-- **Gate:** Receive, prepare, bake and deliver a correct pizza; rewards respond to driving performance, with no timed failure. Child can complete the loop on iPad.
+- **Gate:** Receive, prepare, bake and deliver a correct pizza; rewards respond to driving performance, with no timed failure. Basic iPad gameplay loop approved by Product Owner (2027-01-01).
 
 ## 5. Tycoon progression — feature-complete MVP
 
@@ -39,7 +39,7 @@ Milestones 1–5 are authorised for autonomous implementation. Checked items are
 - [x] Implement automatic local save/load for one slot and interruption behaviour.
 - **Gate:** Complete approved MVP; demonstrate both unlock paths, purchasing, improved vehicle performance, day transitions and progress restored after reload. Automated tests cover rule boundaries and duplicate-reward prevention.
 
-## 6. Visual polish and release — after MVP validation
+## 6. Visual polish and release — gameplay loop validated; implementation approval pending
 
 - [ ] Replace placeholders with consistent original blocky low-poly assets.
 - [ ] Add character/vehicle animations, original sound and polished touch interfaces.
