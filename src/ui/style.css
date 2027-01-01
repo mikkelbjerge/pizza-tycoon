@@ -1,0 +1,59 @@
+:root{font-family:ui-rounded, "Avenir Next", system-ui,sans-serif;color:#26443c;background:#273c42;font-weight:650;font-synthesis:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#game{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;background:#ffbc53;color:#463720;padding:12px 18px;min-height:44px;box-shadow:0 3px 0 #c88d3c;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.55;cursor:default}
+button.secondary{background:#edf5eb;color:#2d5042;box-shadow:0 3px 0 #aec4ac}
+button.selected{background:#79d3ac;color:#1b5642;box-shadow:0 3px 0 #489876}
+[hidden]{display:none!important}
+#world{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#hud{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.brand,.stats,#mission,#deliveryStats{background:#fffaf0f2;border:2px solid #fff9;border-radius:15px;box-shadow:0 4px 12px #20352a29}
+.brand{font-size:clamp(15px,2.4vw,25px);padding:10px 15px;letter-spacing:-.7px}
+.brand span{margin-right:4px}
+.stats{display:flex;gap:12px;padding:10px 14px;align-items:center;font-size:clamp(12px,1.8vw,18px)}
+.stats span+span{border-left:1px solid #d5dacd;padding-left:12px}
+#mission{position:absolute;top:max(78px,calc(env(safe-area-inset-top) + 70px));left:max(14px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center;padding:11px 13px;max-width:60%;pointer-events:none}
+#missionIcon{font-size:26px}
+#mission strong,#mission small{display:block}
+#mission small{font-size:12px;font-weight:500;color:#607568;margin-top:3px}
+#arrow{font-size:29px;color:#dc8931;line-height:1;margin-left:6px;min-width:28px;text-align:center}
+#deliveryStats{position:absolute;top:max(78px,calc(env(safe-area-inset-top) + 70px));right:max(14px,env(safe-area-inset-right));display:flex;gap:15px;padding:12px;pointer-events:none}
+#joystick{position:absolute;left:max(24px,env(safe-area-inset-left));bottom:max(28px,calc(env(safe-area-inset-bottom) + 14px));width:clamp(104px,17vw,160px);aspect-ratio:1;border:3px solid #fff9;border-radius:50%;background:#203f4b65;display:grid;place-items:center;touch-action:none;box-shadow:0 4px 12px #0002}
+#knob{width:38%;aspect-ratio:1;background:#fff9e3eb;border:2px solid white;border-radius:50%;box-shadow:0 4px 8px #0003;pointer-events:none}
+.actions{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px));display:flex;gap:10px;align-items:end;flex-wrap:wrap;justify-content:flex-end;max-width:65%}
+.actions button{font-size:clamp(14px,1.9vw,20px);padding:13px 20px}
+#hint{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);color:white;background:#203d4655;border-radius:20px;padding:4px 10px;font-size:11px;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#fff8df;border:2px solid #ffc96c;padding:12px 20px;border-radius:16px;box-shadow:0 3px 15px #0003;text-align:center;pointer-events:none;font-size:18px}
+#overlay{position:absolute;inset:0;background:#183c4266;display:grid;place-items:center;padding:15px;touch-action:auto}
+#panel{background:#fffaf0;border:3px solid #fffef9;border-radius:24px;padding:clamp(14px,2.7vw,28px);width:min(650px,95vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 12px 40px #19353566}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,3vw,30px)}h3{font-size:17px}
+.panel-head button{min-width:44px;padding:8px 13px;font-size:20px}
+.note{font-size:14px;color:#61776b;font-weight:500;margin:6px 0}
+.order-card{border:2px solid #efdeb6;background:#fff3d4;border-radius:14px;padding:11px}
+.ingredients{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.ingredient{padding:7px 10px;background:#e8f0e2;box-shadow:0 2px 0 #b6c8b3;font-size:14px}
+.ingredient b{font-size:20px;margin-right:4px}
+.ingredient.selected{outline:2px solid #388a67}
+.request{display:inline-flex;align-items:center;gap:4px;background:white;border-radius:10px;padding:5px 8px;font-size:13px}
+.pizza-layout{display:grid;grid-template-columns:1fr 1.65fr;gap:16px;align-items:center;margin:14px 0}
+.pizza-preview{width:min(22vw,160px);aspect-ratio:1;border-radius:50%;background:#e8bc78;border:9px solid #d79b55;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #c38947,0 4px 8px #0002;margin:auto;font-size:44px}
+.pizza-preview.sauced{background:#df6547}
+.pizza-preview.thin{border-width:5px}
+.pizza-preview span{position:absolute;font-size:clamp(15px,2.6vw,23px)}
+.choice-group{margin-bottom:9px}
+.foot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px;flex-wrap:wrap}
+.upgrade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.upgrade{border:2px solid #e0e5d7;background:#f4f6e9;border-radius:15px;padding:12px;display:grid;gap:6px}
+.upgrade .art{font-size:38px;line-height:1}
+.upgrade p{font-size:13px;color:#627567;font-weight:500}
+.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.reward-grid div{background:#f3e8ce;text-align:center;padding:12px 5px;border-radius:12px;font-size:13px}
+.reward-grid b{display:block;color:#a86a20;font-size:25px}
+.total{font-size:36px;color:#a86a20;text-align:center}
+#loading{position:absolute;inset:0;background:#e9efdb;display:grid;place-items:center;text-align:center;font-size:24px;padding:30px}
+@media(max-height:500px){#panel{padding:11px 16px}.panel-head{margin-bottom:6px}.pizza-layout{margin:8px 0}.choice-group{margin-bottom:4px}.ingredient{min-height:34px;padding:3px 8px}.ingredients{margin-top:3px}.foot{margin-top:8px}.brand,.stats{padding:7px 10px}#mission,#deliveryStats{top:60px}}
+@media(max-width:600px){.brand{font-size:13px}.stats{gap:7px;padding:8px}.stats span+span{padding-left:7px}#mission{max-width:70%}.actions button{padding:11px 12px}.pizza-layout{grid-template-columns:1fr}.pizza-preview{display:none}.upgrade-grid{grid-template-columns:1fr}.reward-grid{gap:4px}#hint{display:none}}

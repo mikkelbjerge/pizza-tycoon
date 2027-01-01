@@ -1,0 +1,19 @@
+{
+  "name": "pizza-tycoon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
