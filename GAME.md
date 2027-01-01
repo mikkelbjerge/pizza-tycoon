@@ -30,7 +30,7 @@ Original, playful, blocky low-poly 3D art inspired by the general aesthetic of R
 | Delivery | Rusty bicycle, one upgraded bicycle, destination indicator, collision detection, speed and condition rewards |
 | Progression | Coin balance, three orders required per day, day counter, one milestone-based upgrade, one achievement-based premium upgrade, local saved progress |
 
-Use placeholder geometry during prototype and MVP development. Production art, animation and sound follow in the visual-polish milestone.
+Prototype geometry is replaced in the release candidate with original blocky low-poly models, character/wheel animation, an animated destination marker, and optional short sound effects. Gameplay rules remain unchanged.
 
 ## Approved expansion — after core gameplay playtest
 
@@ -53,4 +53,4 @@ Multiplayer is explicitly out of scope, not a planned extension.
 
 ## Content to decide and balance during implementation
 
-Exact recipes, order generation, map layout, reward formula, upgrade prices/effects, milestone days, achievement objectives, destination interaction, walking/running controls and camera tuning. Use small configurable values and playtest on iPad. Allocate the standard and premium upgrades without exceeding the approved two-vehicle MVP.
+Exact recipes, order generation, map layout, reward formula, upgrade prices/effects, milestone days, achievement objectives, destination interaction, walking/running controls and camera tuning. Use small configurable values and playtest on iPad. Keep the approved progression and expansion scope.

@@ -10,22 +10,39 @@ const approach = (a,b,step) => a+Math.sign(b-a)*Math.min(Math.abs(b-a),step);
 export const distance = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
 
 export function createPlayer(world) {
-  const { scene, box, ball } = world;
+  const { scene, box } = world;
   const body=CreateBox('player collider',{width:.7,height:1.55,depth:.7},scene);
   body.isVisible=false;body.position.set(shop.x,.8,shop.z+5);
   body.ellipsoid=new Vector3(.38,.75,.38);
   const avatar=new TransformNode('avatar',scene);
-  const torso=box('shirt',0,1.05,0,.64,.65,.36,'#e86a43',false,avatar);
+  const torso=new TransformNode('torso pivot',scene);torso.parent=avatar;torso.position.y=.73;
+  box('shirt',0,.32,0,.64,.65,.36,'#d94e39',false,torso);
+  box('apron',0,.25,.195,.44,.49,.07,'#fff0d6',false,torso);
+  box('apron pocket',0,.1,.24,.25,.13,.035,'#e4cbae',false,torso);
   box('head',0,1.62,0,.48,.48,.47,'#ecc098',false,avatar);
-  box('hat',0,1.9,0,.58,.14,.53,'#f9e6c1',false,avatar);
-  const legs=[-.17,.17].map(x=>box('leg',x,.42,0,.25,.68,.28,'#35566b',false,avatar));
-  const arms=[-.43,.43].map(x=>box('arm',x,1.02,0,.23,.65,.25,'#ecc098',false,avatar));
+  box('hair',0,1.8,-.08,.49,.13,.33,'#674c3c',false,avatar);
+  box('cap',0,1.91,0,.58,.17,.53,'#d94e39',false,avatar);
+  box('cap brim',0,1.85,.29,.45,.065,.24,'#d94e39',false,avatar);
+  box('cap badge',0,1.94,.27,.15,.1,.02,'#fff0d6',false,avatar);
+  const legs=[-.17,.17].map(x=>{
+    const leg=new TransformNode('hip',scene);leg.parent=avatar;leg.position.set(x,.76,0);
+    box('trousers',0,-.29,0,.25,.57,.27,'#35566b',false,leg);
+    box('shoe',0,-.64,.045,.28,.18,.38,'#3f424b',false,leg);
+    box('sole',0,-.72,.045,.29,.045,.39,'#f3e5cb',false,leg);return leg;
+  });
+  const arms=[-.43,.43].map(x=>{
+    const arm=new TransformNode('shoulder',scene);arm.parent=avatar;arm.position.set(x,1.27,0);
+    box('sleeve',0,-.11,0,.24,.24,.26,'#d94e39',false,arm);
+    box('arm',0,-.34,0,.21,.23,.23,'#ecc098',false,arm);
+    box('hand',0,-.51,0,.22,.16,.24,'#ecc098',false,arm);return arm;
+  });
   for (const x of [-.10,.10]) box('eye',x,1.65,.24,.046,.048,.02,'#35424a',false,avatar);
+  box('smile',0,1.52,.24,.105,.025,.02,'#8e5147',false,avatar);
   const bike=createBicycle(world);bike.root.position.set(shop.bikeX,0,shop.bikeZ);
   let currentVehicle='rusty',firstPerson=false,mounted=false,speed=0,heading=0,collisionCooldown=0,walkCycle=0;
   function sync() {
     avatar.setEnabled(!firstPerson&&!(mounted&&currentVehicle==='car'));
-    avatar.position.set(body.position.x, mounted ? .62 : 0,body.position.z);
+    avatar.position.set(body.position.x, mounted ? .46 : (Math.abs(Math.sin(walkCycle))*Math.min(speed,.6)*.07),body.position.z);
     avatar.rotation.y=heading;
     if(mounted){bike.root.position.set(body.position.x,0,body.position.z);bike.root.rotation.y=heading;}
   }
@@ -60,9 +77,10 @@ export function createPlayer(world) {
         speed*=.35;collisionCooldown=.85;onCollision();
       }
       walkCycle+=dt*speed*3;
-      legs.forEach((m,i)=>m.rotation.x=mounted?-.55:Math.sin(walkCycle+i*Math.PI)*Math.min(.65,speed*.2));
+      legs.forEach((m,i)=>m.rotation.x=mounted?-.65+Math.sin(walkCycle*1.35+i*Math.PI)*Math.min(.3,speed*.045):Math.sin(walkCycle+i*Math.PI)*Math.min(.65,speed*.2));
       arms.forEach((m,i)=>m.rotation.x=mounted?-1.05:-legs[i].rotation.x);
       torso.rotation.x=mounted ? .18 : 0;
+      bike.animate(mounted?step:0);
       sync();
     }
   };

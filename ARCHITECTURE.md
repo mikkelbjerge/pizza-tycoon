@@ -6,9 +6,9 @@
 - **Engine:** Babylon.js for 3D rendering, cameras, animation and built-in collision detection; simplified kinematic movement.
 - **Language/UI:** JavaScript ES modules, HTML, CSS.
 - **Tooling:** npm, Vite, Vitest, Git and GitHub.
-- **Assets:** Low-poly models, glTF/GLB for imported 3D assets.
-- **Persistence:** LocalStorage, one local save slot.
-- **Distribution:** GitHub Pages; installable PWA with offline play after initial caching.
+- **Assets:** Original low-poly procedural meshes; glTF/GLB for future imported models. Batch static visual meshes by material; retain separate colliders and dynamic upgrades.
+- **Persistence:** LocalStorage, one local save slot per browser/app storage context.
+- **Distribution:** GitHub Pages; manifest, Home Screen icons, service worker precaching every production build file (including shader chunks). Versioned cache scoped to the app; activate updates after existing tabs close. Offline play after initial caching over HTTPS or localhost.
 
 Choose and verify dependency versions at project setup; pin via the lockfile. No backend, database, accounts, multiplayer infrastructure, TypeScript, React, dedicated physics engine or complex entity-component system.
 
@@ -28,7 +28,8 @@ pizza-tycoon/
   BACKLOG.md
   package.json
   index.html
-  public/assets/
+  public/       # manifest, app icons and optional assets
+  scripts/      # build-time offline cache generation
   src/
     main.js       # bootstrap
     game/        # controller and shared gameplay state
@@ -41,6 +42,7 @@ pizza-tycoon/
     persistence/ # save/load adapter
     ui/          # HUD and activity interfaces
     config/      # declarative game content and tuning
+    audio/       # local procedural feedback effects, persisted mute option
   tests/         # domain-focused automated tests
 ```
 

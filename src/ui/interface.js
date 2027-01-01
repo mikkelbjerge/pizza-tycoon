@@ -2,7 +2,7 @@ import { doughs, sauces, toppings, upgrades, rules, vehicles, availableIngredien
 const $=id=>document.getElementById(id);
 const allIngredients=[...doughs,...sauces,...toppings];
 const ingredient=id=>allIngredients.find(i=>i.id===id);
-export function createUI(game, onChange, onModal, settings) {
+export function createUI(game, onChange, onModal, settings, feedback) {
   let open=false, mode=null, toastTimer;
   const panel=$('panel');
   const iconLabel=id=>{const i=ingredient(id);return i.icon+' '+i.label;};
@@ -15,10 +15,12 @@ export function createUI(game, onChange, onModal, settings) {
   function close(){open=false;mode=null;$('overlay').hidden=true;onModal(false);}
   function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400);}
   function optionsPanel(){
-    show('Camera options',
+    show('Options',
       '<label class="camera-option"><span>Invert horizontal camera<small>Reverse left and right</small></span><input type="checkbox" id="invertHorizontal"></label>'+
       '<label class="camera-option"><span>Invert vertical camera<small>Reverse up and down</small></span><input type="checkbox" id="invertVertical"></label>'+
+      '<label class="camera-option"><span>Sound effects<small>Pizza, buttons and rewards</small></span><input type="checkbox" id="soundEnabled"></label>'+
       '<p class="note">Pinch apart or scroll up to zoom in all the way to first person. Pinch together or scroll down to zoom out.</p>'+
+      (document.documentElement.dataset.offlineReady==='true'?'<p class="note">✓ Ready for offline play on this device.</p>':'')+
       '<p id="cameraSaveStatus" class="note" role="status"></p><div class="foot"><button id="resume">Resume game</button></div>', 'options');
     for (const name of ['invertHorizontal', 'invertVertical']) {
       const toggle=$(name);
@@ -27,6 +29,8 @@ export function createUI(game, onChange, onModal, settings) {
         $('cameraSaveStatus').textContent=settings.set(name,toggle.checked) ? '' : 'Settings will last until you reload.';
       };
     }
+    $('soundEnabled').checked=feedback.enabled;
+    $('soundEnabled').onchange=()=>feedback.set($('soundEnabled').checked);
     $('resume').onclick=close;
   }
   function dailyCard(){
@@ -64,7 +68,7 @@ export function createUI(game, onChange, onModal, settings) {
       (category==='vehicle'?'<div class="ingredients">'+Object.entries(vehicles).filter(([id])=>id==='rusty'||p.purchased.includes(id)).map(([id,v])=>'<button class="secondary" data-vehicle="'+id+'" '+(p.vehicle===id?'disabled':'')+'>'+v.name+(p.vehicle===id?' ✓':'')+'</button>').join('')+'</div>':'')+
       '<div class="foot"><button id="backShop" class="secondary">Back</button></div>');
     panel.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>upgradePanel(b.dataset.category));
-    panel.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{if(game.buy(b.dataset.buy)){onChange();upgradePanel(category);toast('Upgrade purchased!');}});
+    panel.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{if(game.buy(b.dataset.buy)){feedback.play('upgrade');onChange();upgradePanel(category);toast('Upgrade purchased!');}});
     panel.querySelectorAll('[data-vehicle]').forEach(b=>b.onclick=()=>{if(game.selectVehicle(b.dataset.vehicle)){onChange();upgradePanel(category);}});
     $('backShop').onclick=shopPanel;
   }
@@ -72,7 +76,7 @@ export function createUI(game, onChange, onModal, settings) {
     const p=game.progress;
     show('🏆 Achievements',dailyCard()+'<div class="objective-list">'+game.achievements.map(a=>{
       const done=p.completed.includes(a.id);
-      return '<div class="objective-row"><div><strong>'+ (done?'✓ ':'')+a.name+'</strong><p class="note">'+(a.unlock?'Unlock '+a.unlock:'🪙 '+a.coins+' coins')+'</p></div><div>'+Math.min(a.value(p),a.target)+' / '+a.target+'</div></div>';
+      return '<div class="objective-row"><div><strong>'+ (done?'✓ ':'')+a.name+'</strong><p class="note">'+(a.description+' · '+(a.unlock?'Unlock '+a.unlock:'🪙 '+a.coins+' coins'))+'</p></div><div>'+Math.min(a.value(p),a.target)+' / '+a.target+'</div></div>';
     }).join('')+'</div><div class="foot"><button id="backShop" class="secondary">Back</button></div>');
     $('backShop').onclick=shopPanel;
   }
@@ -89,28 +93,34 @@ export function createUI(game, onChange, onModal, settings) {
     function refresh(){
       panel.querySelectorAll('[data-field]').forEach(b=>{const value=selection[b.dataset.field];const active=Array.isArray(value)?value.includes(b.dataset.id):value===b.dataset.id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
       const preview=$('pizzaPreview');preview.classList.toggle('sauced',!!selection.sauce);preview.classList.toggle('thin',selection.dough==='thin');
-      preview.innerHTML=selection.toppings.map((id,i)=>'<span style="left:'+(i%2===0?22:52)+'%;top:'+(i<2?25:55)+'%">'+ingredient(id).icon+'</span>').join('');
+      preview.classList.toggle('thick',selection.dough==='thick');
+      preview.dataset.sauce=selection.sauce||'';
+      preview.innerHTML=selection.toppings.map((id,i)=>{
+        const angle=i*2.39996,radius=14+Math.sqrt(i)*6;
+        return '<span style="left:'+(50+Math.cos(angle)*radius)+'%;top:'+(50+Math.sin(angle)*radius)+'%">'+ingredient(id).icon+'</span>';
+      }).join('');
     }
     panel.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const {field,id}=b.dataset;if(field==='toppings')selection.toppings=selection.toppings.includes(id)?selection.toppings.filter(t=>t!==id):[...selection.toppings,id];else selection[field]=selection[field]===id?null:id; refresh();});
     $('backShop').onclick=game.progress.day>=4?orderBoard:shopPanel;
-    $('bake').onclick=()=>{if(game.bake(selection)){onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else $('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';};
+    $('bake').onclick=()=>{if(game.bake(selection)){feedback.play('bake');onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else $('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';};
   }
   function deliveryResult(result){
     show('🎉 Pizza delivered!','<p class="note">'+result.customer+' · '+Math.round(result.seconds)+' seconds · '+result.condition+'% pizza condition</p><div class="reward-grid"><div>Delivery<b>+'+result.base+'</b></div><div>Speed<b>+'+result.speed+'</b></div><div>Condition<b>+'+result.quality+'</b></div></div><div class="total">🪙 +'+(result.total+result.bonus)+'</div>'+result.events.map(e=>'<p class="note">🏆 '+e.name+(e.coins?' · +'+e.coins+' coins':' · Unlocked '+e.unlock)+'</p>').join('')+'<div class="foot"><button id="continue">Keep going</button></div>');
     $('continue').onclick=close;
   }
+  const setText=(id,text)=>{const element=$(id);if(element.textContent!==text)element.textContent=text;};
   function update({ atShop, atCustomer, nearBike, mounted, bearing }) {
     const p=game.progress, delivering=game.phase==='delivery';
-    $('day').textContent='Day '+p.day;$('coins').textContent='🪙 '+p.coins;$('orders').textContent=p.dailyOrders+' / '+rules.ordersPerDay+' orders';
-    $('missionIcon').textContent=delivering?'📦':'🍕';
-    $('missionTitle').textContent=delivering?'Deliver to '+game.order.customer.name:'Return to your shop';
-    $('missionDetail').textContent=delivering?(atCustomer?'Tap Deliver pizza':mounted?'Follow the arrow':'Ride your bike or walk'):(atShop?'Tap Open shop':'Follow the arrow to the counter');
+    setText('day','Day '+p.day);setText('coins','🪙 '+p.coins);setText('orders',p.dailyOrders+' / '+rules.ordersPerDay+' orders');
+    setText('missionIcon',delivering?'📦':'🍕');
+    setText('missionTitle',delivering?'Deliver to '+game.order.customer.name:'Return to your shop');
+    setText('missionDetail',delivering?(atCustomer?'Tap Deliver pizza':mounted?'Follow the arrow':'Ride your bike or walk'):(atShop?'Tap Open shop':'Follow the arrow to the counter'));
     $('arrow').style.transform='rotate('+bearing+'rad)';
     $('deliveryStats').hidden=!delivering;
-    if(delivering){$('timer').textContent=Math.floor(game.seconds)+'s';$('condition').textContent=game.condition+'%';}
-    $('mount').hidden=!mounted&&!nearBike;$('mount').textContent=mounted?'Get off':('Ride '+vehicles[p.vehicle].name);
+    if(delivering){setText('timer',Math.floor(game.seconds)+'s');setText('condition',game.condition+'%');}
+    $('mount').hidden=!mounted&&!nearBike;setText('mount',mounted?'Get off':('Ride '+vehicles[p.vehicle].name));
     $('run').hidden=mounted;
-    $('action').textContent=delivering?(atCustomer?'Deliver pizza':'Find customer'):(atShop?'Open shop':'Go to shop');
+    setText('action',delivering?(atCustomer?'Deliver pizza':'Find customer'):(atShop?'Open shop':'Go to shop'));
     $('action').disabled=delivering?!atCustomer:!atShop||mounted;
   }
   return {get open(){return open;},get mode(){return mode;},shopPanel,optionsPanel,deliveryResult,update,toast,close};

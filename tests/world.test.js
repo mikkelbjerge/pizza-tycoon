@@ -43,3 +43,28 @@ describe('Babylon world and movement', () => {
     scene.dispose();engine.dispose();
   });
 });
+
+it('batches static decorations and animates upgrades and wheels without moving colliders',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  const world=createWorld(scene),player=createPlayer(world);
+  expect(scene.meshes.filter(m=>m.isEnabled()&&m.isVisible).length).toBeLessThan(140);
+  const seating=scene.getTransformNodeByName('outdoor seating');
+  const trophy=scene.getTransformNodeByName('day 20 celebration');
+  expect(seating.isEnabled()).toBe(false);
+  expect(trophy.isEnabled()).toBe(false);
+  world.setUpgrades({day:20,purchased:['expansion','sign','oven','counter','renovation']});
+  expect(seating.isEnabled()).toBe(true);
+  expect(trophy.isEnabled()).toBe(true);
+  const pin=scene.getMeshByName('destination pin'),y=pin.position.y;
+  world.animate(.4);
+  expect(pin.position.y).not.toBe(y);
+  scene.meshes.forEach(m=>m.computeWorldMatrix(true));
+  for(let i=0;i<78;i++)player.update(1/60,{x:1,y:0,run:false},0,'rusty',()=>{});
+  expect(player.toggleMount()).toBe(true);
+  const axle=scene.getTransformNodeByName('wheel axle');
+  for(let i=0;i<60;i++)player.update(1/60,{x:1,y:0,run:false},0,'rusty',()=>{});
+  expect(axle.rotation.x).not.toBe(0);
+  player.setFirstPerson(true);expect(scene.getTransformNodeByName('avatar').isEnabled()).toBe(false);
+  player.setFirstPerson(false);expect(scene.getTransformNodeByName('avatar').isEnabled()).toBe(true);
+  scene.dispose();engine.dispose();
+});

@@ -1,6 +1,6 @@
 # Pizza Tycoon
 
-A single-player, original low-poly pizza delivery tycoon for iPad Safari. The core gameplay loop was approved on iPad; the expanded progression uses placeholder graphics and awaits playtesting.
+A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. The release candidate adds original low-poly art, animations, sound effects and offline installation.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Production build: `npm run build`, then `npm run preview`.
 
 - Walk with the joystick; drag the 3D view to rotate the camera. Tap Run to toggle running.
 - On desktop, use WASD/arrows, Shift to run, Q/R or mouse drag to turn the camera.
-- Open Options to invert horizontal or vertical camera rotation independently. Camera settings are saved on this device. Pinch apart / scroll up to zoom into first person; pinch together / scroll down to zoom back out.
+- Open Options to invert horizontal or vertical camera rotation independently. Camera settings and sound preference are saved on this device. Pinch apart / scroll up to zoom into first person; pinch together / scroll down to zoom back out.
 - Open the shop, match the recipe, bake, walk to your bicycle and tap Ride.
 - Follow the destination arrow. At the yellow delivery marker, tap Deliver pizza. Return to the shop and get off the bike.
 - Complete three deliveries to close the day. Upgrade with coins. Unlock additional ingredients, customer destinations and equipment by advancing days and earning achievements. On day 20 celebrate your business and continue playing indefinitely.
@@ -31,6 +31,14 @@ Production build: `npm run build`, then `npm run preview`.
 
 In GitHub repository Settings → Pages, select GitHub Actions as the publishing source. Run the **Build and deploy game** workflow (or push to main). The deployment URL appears in the Actions run. Private repositories need an eligible GitHub plan for Pages; do not make the repository public without the owner's approval.
 
-The prototype does not yet include offline installation or production art/audio; these belong to milestone 7.
+## Install on iPad
+
+1. Open the deployed game in Safari over HTTPS: https://mikkelbjerge.github.io/pizza-tycoon/.
+2. Use Share → Add to Home Screen. Launch the icon while online.
+3. In Options, wait for the offline-ready message (close/reopen Options if necessary). Close the app, switch off Wi-Fi, and reopen to verify offline play.
+4. Saved progress belongs to the browser or installed app storage context. Home Screen installation may start a separate save; do not clear website data. The OS may evict local storage/caches.
+5. For updates, close all running game windows and reopen while online. The next launch uses the new cached build.
+
+Physical iPad installation, offline launch, performance and release regression checks remain pending. The development server is not an offline build; service workers require HTTPS or localhost.
 
 See GAME.md, ARCHITECTURE.md, AGENTS.md and BACKLOG.md for the source of truth.

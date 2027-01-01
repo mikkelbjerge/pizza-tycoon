@@ -1,12 +1,12 @@
 # Pizza Tycoon — implementation backlog
 
-Milestones 1–6 are authorised for autonomous implementation. Checked items are implemented. The Product Owner completed a basic physical iPad playtest and approved the core gameplay loop on 2027-01-01. Detailed performance, progression and release verification remain pending.
+Milestones 1–7 are authorised. Checked items are implemented. The Product Owner approved the core and expanded gameplay after physical iPad playtests on 2027-01-01. Release-candidate iPad performance and installation verification remain pending.
 
 ## 1. Project foundation
 
 - [x] Initialise a new GitHub repository; add specifications, ignore rules and npm project.
 - [x] Install Babylon.js, Vite and Vitest; create minimal scene and test/build scripts.
-- [ ] Enable GitHub Pages publishing and verify deployed build (workflow provided).
+- [x] Enable GitHub Pages publishing (expanded build deployed successfully).
 - **Gate:** Local test/build pass; deployed basic scene renders on the target iPad.
 
 ## 2. World and character
@@ -46,15 +46,16 @@ Milestones 1–6 are authorised for autonomous implementation. Checked items are
 - [x] Assigned orders through day 3; selectable board of three orders thereafter, variable rewards.
 - [x] Ten one-time achievements and daily optional objectives from day 3.
 - [x] Day 20 business celebration, endless gameplay and migration of original saved progress.
-- [ ] Playtest and balance on iPad; provisional target 3–5 hours to day 20.
+- [x] Expanded gameplay playtest approved on iPad; no balance changes requested. Target 3–5 hours to day 20 remains provisional.
 - **Gate:** Verify expanded progression, order selection, upgrade effects, objective rewards and save restoration on iPad.
 
-## 7. Visual polish and release — after expansion validation; implementation approval pending
+## 7. Visual polish and release — approved
 
-- [ ] Replace placeholders with consistent original blocky low-poly assets.
-- [ ] Add character/vehicle animations, original sound and polished touch interfaces.
-- [ ] Add PWA manifest and offline caching; test installation and offline launch.
-- [ ] Final iPad performance, controls, regression and playtesting pass.
+- [x] Original blocky low-poly scenery, player and vehicle details; static decorative mesh batching.
+- [x] Character and wheel animations, original procedural sound effects with mute option, improved touch interfaces.
+- [x] PWA manifest, original app icons and versioned offline build cache. Automated cache and animation tests pass.
+- [ ] Verify Home Screen installation and offline launch on physical iPad.
+- [ ] Final iPad performance (minimum 30 FPS), controls, regression and playtesting pass.
 - **Gate:** Deploy authorised release; playable from iPad Home Screen with saved progress and offline support after installation.
 
 ## Future backlog (not MVP)

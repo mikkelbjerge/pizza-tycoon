@@ -1,16 +1,16 @@
 import { customers } from '../config/content.js';
-const goal = (id,name,target,value,coins=0,unlock='') => ({id,name,target,value,coins,unlock});
+const goal = (id,name,target,value,coins=0,unlock='',description='') => ({id,name,target,value,coins,unlock,description});
 export const achievements = [
-  goal('first','First delivery',1,p=>p.totalOrders,10),
-  goal('careful','Careful driver',3,p=>p.perfectDeliveries,0,'Golden pizza sign'),
-  goal('speed','Speedy delivery',5,p=>p.fastDeliveries,25),
-  goal('chef','Pizza chef',15,p=>p.totalOrders,0,'Sourdough'),
-  goal('experienced','Experienced driver',25,p=>p.totalOrders,45),
-  goal('precision','Precision driver',10,p=>p.perfectDeliveries,0,'Olives'),
-  goal('explorer','Exploring the town',customers.length,p=>p.visited.length,45),
-  goal('millionaire','Pizza millionaire',1000,p=>p.lifetimeEarnings,50),
-  goal('expert','Delivery expert',30,p=>p.totalOrders,0,'Delivery car'),
-  goal('veteran','Business veteran',20,p=>p.day,75)
+  goal('first','First delivery',1,p=>p.totalOrders,10,'','Deliver a pizza'),
+  goal('careful','Careful driver',3,p=>p.perfectDeliveries,0,'Golden pizza sign','Make 3 perfect deliveries'),
+  goal('speed','Speedy delivery',5,p=>p.fastDeliveries,25,'','Make 5 fast deliveries'),
+  goal('chef','Pizza chef',15,p=>p.totalOrders,0,'Sourdough','Deliver 15 pizzas'),
+  goal('experienced','Experienced driver',25,p=>p.totalOrders,45,'','Deliver 25 pizzas'),
+  goal('precision','Precision driver',10,p=>p.perfectDeliveries,0,'Olives','Make 10 perfect deliveries'),
+  goal('explorer','Exploring the town',customers.length,p=>p.visited.length,45,'','Deliver to all 8 customers'),
+  goal('millionaire','Pizza entrepreneur',1000,p=>p.lifetimeEarnings,50,'','Earn 1,000 coins in total'),
+  goal('expert','Delivery expert',30,p=>p.totalOrders,0,'Delivery car','Deliver 30 pizzas'),
+  goal('veteran','Business veteran',20,p=>p.day,75,'','Reach day 20')
 ];
 export const emptyDailyStats = () => ({ perfect:0, fast:0, pepperoni:0, customers:[] });
 const dailyGoals = [

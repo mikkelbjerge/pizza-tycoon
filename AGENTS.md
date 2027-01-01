@@ -6,13 +6,13 @@ Read GAME.md (approved scope), ARCHITECTURE.md (technical constraints) and BACKL
 
 ## Working method
 
-1. Milestones 1–6 (including the approved content expansion) are approved for autonomous implementation. Work through the backlog in order and refine acceptance criteria as needed. Ask only for significant scope changes or genuine blockers. Obtain approval for new milestones beyond this scope.
+1. Milestones 1–7 (including visual polish and release preparation) are approved for autonomous implementation. Work through the backlog in order and refine acceptance criteria as needed. Ask only for significant scope changes or genuine blockers. Obtain approval for new milestones beyond this scope.
 2. Inspect relevant existing files first. Prefer small edits over rewrites. Introduce modules only when needed.
 3. Use simple, readable JavaScript ES modules, Babylon.js built-ins and the approved stack. Keep gameplay rules testable independently of rendering. Use configuration for content and tuning.
-4. Maintain iPad Safari, landscape and touch compatibility. Support desktop testing. Reuse models and mechanics; use placeholders until gameplay is validated.
+4. Maintain iPad Safari, landscape and touch compatibility. Support desktop testing. Reuse models and mechanics; use original low-poly art and avoid unnecessary assets.
 5. Add or update relevant automated tests. Run tests and the build; explicitly report any unverified manual/iPad checks.
 6. Review changed files for regressions and scope drift. Update only affected documentation and backlog status. Commit and push approved milestone changes after review. Keep deployment settings and repository visibility unchanged unless authorised.
-7. Report concise changes, test results, assumptions, issues and next task. Stop at the expanded playable build checkpoint; do not begin visual polish without approval.
+7. Report concise changes, test results, assumptions, issues and next task. Stop at the release-candidate checkpoint; obtain approval before implementing future features.
 
 ## Token discipline
 
