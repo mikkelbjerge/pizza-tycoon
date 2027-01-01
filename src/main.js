@@ -32,7 +32,7 @@ function start() {
   const settings=createCameraSettings(storage);
   const input=createInput(canvas,$('joystick'),$('knob'),$('run'),()=>settings.values);
   let view=initialCamera();
-  function refresh(){world.setDestination(game.phase==='delivery'?game.order.customer:shopPoint);player.setVehicle(game.progress.vehicle);world.setPremium(game.progress.purchased.includes('sign'));if(saveError)ui.toast('Progress could not be saved on this device.');}
+  function refresh(){world.setDestination(game.phase==='delivery'?game.order.customer:shopPoint);player.setVehicle(game.progress.vehicle);world.setUpgrades(game.progress);if(saveError)ui.toast('Progress could not be saved on this device.');}
   const ui=createUI(game,refresh,()=>input.reset(),settings);
   const shopPoint={x:shop.x,z:shop.z+3.1};
   let context={};
@@ -52,7 +52,7 @@ function start() {
     }
     const p=player.position, target=game.phase==='delivery'?game.order.customer:shopPoint;
     const bearing=Math.atan2(target.x-p.x,target.z-p.z)-view.yaw;
-    context={atShop:distance(p,shopPoint)<3.1,atCustomer:distance(p,game.order.customer)<2.2,nearBike:distance(p,player.bikePosition)<2.5,mounted:player.mounted,bearing};
+    context={atShop:distance(p,shopPoint)<3.1,atCustomer:!!game.order&&distance(p,game.order.customer)<2.2,nearBike:distance(p,player.bikePosition)<2.5,mounted:player.mounted,bearing};
     if(controls.interact){if(!ui.open && game.phase==='ready'&&!context.atShop && context.nearBike)player.toggleMount();else act();}
     ui.update(context);
     if(ui.open && context.atShop && (ui.mode==='shop' || ui.mode==='pizza')) {

@@ -69,3 +69,10 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,3vw,30px)}h3{font-size:17px}
 .camera-option input:checked::before{transform:translateX(22px)}
 .camera-option input:focus-visible{outline:2px solid #388a67;outline-offset:3px}
 @media(max-width:600px){#options .options-label{display:none}#options{padding:8px;justify-content:center}.hud-right{gap:4px}#hud{gap:5px}}
+.shop-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.order-board{display:grid;gap:8px}
+.order-board .order-card .foot{margin-top:5px}
+.objective-list{display:grid;gap:4px;margin-top:8px}
+.objective-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e4dcc8;gap:8px}
+.objective-row .note{margin:2px 0}
+@media(max-width:600px){.shop-actions{grid-template-columns:1fr}}

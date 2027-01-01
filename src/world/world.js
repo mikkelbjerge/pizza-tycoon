@@ -63,22 +63,23 @@ export function createWorld(scene) {
     return roof;
   }
   customers.forEach(c => house(c.x, c.z+4.8,c.color));
-  [[-17,22,'#d99e8e'],[18,12,'#e0c49b'],[-14,-24,'#95b9c9'],[15,-23,'#d0a6d9'],[-23,-15,'#edc879']].forEach(([x,z,c])=>house(x,z,c));
   [[-39,-38],[-39,18],[-18,38],[38,12],[39,-19],[10,40],[21,-16],[-24,6],[9,9],[-8,19],[38,38],[-16,-39]].forEach(([x,z])=>tree(x,z));
   // Open-front shop: accessible interior, counter and a visible upgrade sign.
   box('shop floor',shop.x,.05,shop.z,10,.1,8,'#e5d7af');
-  box('shop back',shop.x,1.5,shop.z-4,10,3,.35,'#f3db9e',true);
-  box('shop left',shop.x-5,1.5,shop.z,.35,3,8,'#f3db9e',true);
-  box('shop right',shop.x+5,1.5,shop.z,.35,3,8,'#f3db9e',true);
+  const back=box('shop back',shop.x,1.5,shop.z-4,10,3,.35,'#f3db9e',true);
+  const left=box('shop left',shop.x-5,1.5,shop.z,.35,3,8,'#f3db9e',true);
+  const right=box('shop right',shop.x+5,1.5,shop.z,.35,3,8,'#f3db9e',true);
   box('awning',shop.x,3.1,shop.z-3.7,10,.35,1.4,'#e76744');
   const sign = box('pizza sign',shop.x,3.6,shop.z-3.5,3.6,.8,.25,'#f4cb76');
   const pizza = cylinder('pizza emblem',shop.x,3.65,shop.z-3.31,.7,.13,'#ea9547');
   pizza.rotation.x = Math.PI/2;
   box('counter',shop.x,.55,shop.z-1.6,5.5,1.1,1.2,'#d78557',true);
-  box('counter top',shop.x,1.15,shop.z-1.6,5.65,.18,1.4,'#f9eee2');
-  box('oven',shop.x-3.6,.8,shop.z-2.8,1.4,1.6,1.2,'#526675',true);
+  const counterTop=box('counter top',shop.x,1.15,shop.z-1.6,5.65,.18,1.4,'#f9eee2');
+  const oven=box('oven',shop.x-3.6,.8,shop.z-2.8,1.4,1.6,1.2,'#526675',true);
   box('oven door',shop.x-3.6,.8,shop.z-2.15,1,.65,.1,'#243444');
   for (let i=0;i<5;i++) box('parking stripe',shop.bikeX+i*.45-1,.04,shop.bikeZ+1.5,.15,.07,1,'#f3e8b6');
+  const seating=box('outdoor seating',shop.x+3.1,.4,shop.z+2.2,1.6,.8,.65,'#efb942');seating.setEnabled(false);
+  const celebration=box('day 20 celebration',shop.x,4.35,shop.z-3.5,2.4,.4,.3,'#e6b747');celebration.setEnabled(false);
   const marker = new TransformNode('destination',scene);
   const ring = CreateTorus('delivery circle',{diameter:2.5,thickness:.15,tessellation:24},scene);
   ring.material = material('#ffdf68'); ring.parent=marker; ring.position.y=.13;
@@ -87,6 +88,13 @@ export function createWorld(scene) {
   marker.setEnabled(false);
   return { box, ball, cylinder, material, scene, marker,
     setDestination(customer) { marker.setEnabled(!!customer); if (customer) marker.position.set(customer.x,0,customer.z); },
-    setPremium(active) { sign.material=material(active?'#ffbf2f':'#f4cb76'); }
+    setUpgrades(p) {
+      const owned=id=>p.purchased.includes(id);
+      sign.material=material(owned('sign')?'#ffbf2f':'#f4cb76');
+      counterTop.material=material(owned('counter')?'#b8e3d8':'#f9eee2');
+      oven.material=material(owned('oven')?'#e26f43':'#526675');
+      for(const wall of [back,left,right])wall.material=material(owned('renovation')?'#ace0b7':'#f3db9e');
+      seating.setEnabled(owned('expansion'));celebration.setEnabled(p.day>=20);
+    }
   };
 }

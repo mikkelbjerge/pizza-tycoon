@@ -1,6 +1,6 @@
 # Pizza Tycoon
 
-A single-player, original low-poly pizza delivery tycoon for iPad Safari. Version 0.1 uses placeholder graphics; physical iPad testing and visual polish remain.
+A single-player, original low-poly pizza delivery tycoon for iPad Safari. The core gameplay loop was approved on iPad; the expanded progression uses placeholder graphics and awaits playtesting.
 
 ## Run locally
 
@@ -23,13 +23,14 @@ Production build: `npm run build`, then `npm run preview`.
 - Open Options to invert horizontal or vertical camera rotation independently. Camera settings are saved on this device. Pinch apart / scroll up to zoom into first person; pinch together / scroll down to zoom back out.
 - Open the shop, match the recipe, bake, walk to your bicycle and tap Ride.
 - Follow the destination arrow. At the yellow delivery marker, tap Deliver pizza. Return to the shop and get off the bike.
-- Complete three deliveries to close the day. Upgrade with coins. A sport bike unlocks on day 2; a golden shop sign unlocks after three perfect deliveries.
+- Complete three deliveries to close the day. Upgrade with coins. Unlock additional ingredients, customer destinations and equipment by advancing days and earning achievements. On day 20 celebrate your business and continue playing indefinitely.
+- From day 3, optional daily challenges offer bonus coins. From day 4, choose one of three orders. Achievements unlock premium upgrades or one-time coin rewards.
 - Progress saves locally after deliveries, purchases and day transitions. Interrupted deliveries restart.
 
 ## Deploy
 
 In GitHub repository Settings → Pages, select GitHub Actions as the publishing source. Run the **Build and deploy game** workflow (or push to main). The deployment URL appears in the Actions run. Private repositories need an eligible GitHub plan for Pages; do not make the repository public without the owner's approval.
 
-The prototype does not yet include offline installation or production art/audio; these belong to milestone 6.
+The prototype does not yet include offline installation or production art/audio; these belong to milestone 7.
 
 See GAME.md, ARCHITECTURE.md, AGENTS.md and BACKLOG.md for the source of truth.

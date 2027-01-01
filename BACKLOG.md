@@ -1,6 +1,6 @@
 # Pizza Tycoon — implementation backlog
 
-Milestones 1–5 are authorised for autonomous implementation. Checked items are implemented. The Product Owner completed a basic physical iPad playtest and approved the core gameplay loop on 2027-01-01. Detailed performance, progression and release verification remain pending.
+Milestones 1–6 are authorised for autonomous implementation. Checked items are implemented. The Product Owner completed a basic physical iPad playtest and approved the core gameplay loop on 2027-01-01. Detailed performance, progression and release verification remain pending.
 
 ## 1. Project foundation
 
@@ -39,7 +39,17 @@ Milestones 1–5 are authorised for autonomous implementation. Checked items are
 - [x] Implement automatic local save/load for one slot and interruption behaviour.
 - **Gate:** Complete approved MVP; demonstrate both unlock paths, purchasing, improved vehicle performance, day transitions and progress restored after reload. Automated tests cover rule boundaries and duplicate-reward prevention.
 
-## 6. Visual polish and release — gameplay loop validated; implementation approval pending
+## 6. Content expansion and progression
+
+- [x] Expand ingredients (4 doughs, 10 toppings, 3 sauces), vehicles (5) and customer destinations (8).
+- [x] Standard day unlocks, achievement-based premium ingredients/upgrades, five visual/functional shop upgrades.
+- [x] Assigned orders through day 3; selectable board of three orders thereafter, variable rewards.
+- [x] Ten one-time achievements and daily optional objectives from day 3.
+- [x] Day 20 business celebration, endless gameplay and migration of original saved progress.
+- [ ] Playtest and balance on iPad; provisional target 3–5 hours to day 20.
+- **Gate:** Verify expanded progression, order selection, upgrade effects, objective rewards and save restoration on iPad.
+
+## 7. Visual polish and release — after expansion validation; implementation approval pending
 
 - [ ] Replace placeholders with consistent original blocky low-poly assets.
 - [ ] Add character/vehicle animations, original sound and polished touch interfaces.

@@ -4,7 +4,7 @@
 
 A single-player, touch-first 3D pizza business game for a seven-year-old, playable on iPad. Start with a modest pizza shop, basic ingredients and a rusty bicycle. Earn coins by preparing and delivering pizzas; grow the business through upgrades, new activities and eventually optional staff automation.
 
-Original, playful, blocky low-poly 3D art inspired by the general aesthetic of Roblox-style tycoon games, without copying existing game assets or designs. Prioritise intuitive controls, visual instructions, short play sessions, forgiving mistakes and quick feedback. No advertising, purchases, tracking or manipulative reward systems.
+Original, playful, blocky low-poly 3D art inspired by the general aesthetic of Roblox-style tycoon games, without copying existing game assets or designs. Prioritise intuitive controls, visual instructions, short play sessions, forgiving mistakes and quick feedback. No advertising, real-money purchases, tracking or manipulative reward systems.
 
 ## Approved gameplay
 
@@ -32,9 +32,22 @@ Original, playful, blocky low-poly 3D art inspired by the general aesthetic of R
 
 Use placeholder geometry during prototype and MVP development. Production art, animation and sound follow in the visual-polish milestone.
 
+## Approved expansion — after core gameplay playtest
+
+Target: 4 doughs, 10 toppings, 3 sauces, 5 vehicles, 8 customer destinations within the existing neighbourhood, 5 purchasable shop upgrades, 10 permanent achievements. Standard ingredients/customers unlock automatically by day; premium ingredients, vehicles and shop upgrades unlock via achievements and coins. Standard purchasable upgrades unlock by day. No inventory or recurring costs.
+
+- Days 1–3: assigned order. From day 4: three selectable orders, one active; more complex/longer routes pay more.
+- Days 1–5: 1–2 toppings (day 1 retains the original two-topping recipe); days 6–10: up to 3 with counter upgrade; day 11 onward: 2–4.
+- Shop upgrades visibly improve the shop and increase earnings or unlock more complex recipes.
+- Permanent achievements: minor coin rewards; major premium purchase unlocks. One reward per achievement.
+- From day 3: one randomly selected (day-seeded, stable on reload) optional daily objective; one coin reward, no penalty or progression restriction if missed.
+- Three deliveries minimum per day. Day 20 celebrates an established business and grants a decoration; play continues indefinitely. Target 3–5 hours to day 20; tune through playtesting, not waiting timers.
+- Initial content: sports bicycle day 2, electric bicycle day 4, scooter day 8, premium delivery car after 30 deliveries. Premium sourdough after 15 correct completed orders, olives after 10 perfect deliveries; golden sign after 3 perfect deliveries. Specific costs and thresholds remain configurable.
+- Preserve existing saved progress; new achievement statistics unavailable in old saves begin tracking from migration.
+
 ## Deferred features
 
-Additional neighbourhoods, side missions, collectibles, interactive locations, clothing and accessories, more ingredients and vehicles, shop expansion, deeper business management and optional employee automation.
+Additional neighbourhoods, side missions, collectibles, interactive locations, clothing and accessories, content beyond the approved expansion, deeper business management and optional employee automation.
 
 Multiplayer is explicitly out of scope, not a planned extension.
 

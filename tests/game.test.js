@@ -12,7 +12,7 @@ describe('core gameplay', () => {
     expect(game.bake({ dough: 'wrong', sauce: 'tomato', toppings: [] })).toBe(false);
     expect(deliver(game).total).toBe(40);
     expect(game.deliver()).toBe(null);
-    expect(game.progress.coins).toBe(40);
+    expect(game.progress.coins).toBe(50); // includes first-delivery achievement
     expect(game.progress.dailyOrders).toBe(1);
   });
   it('always grants base reward and reduces bonus for damage or delay', () => {
@@ -52,7 +52,7 @@ describe('core gameplay', () => {
     const game = createGame(loadProgress(storage), p => saveProgress(storage, p));
     deliver(game); game.bake(game.order);
     const restored = createGame(loadProgress(storage), () => {});
-    expect(restored.progress.coins).toBe(40);
+    expect(restored.progress.coins).toBe(50);
     expect(restored.phase).toBe('ready');
     storage.value = 'invalid';
     expect(loadProgress(storage)).toEqual(initialProgress());

@@ -22,8 +22,9 @@ export function createPlayer(world) {
   const arms=[-.43,.43].map(x=>box('arm',x,1.02,0,.23,.65,.25,'#ecc098',false,avatar));
   for (const x of [-.10,.10]) box('eye',x,1.65,.24,.046,.048,.02,'#35424a',false,avatar);
   const bike=createBicycle(world);bike.root.position.set(shop.bikeX,0,shop.bikeZ);
-  let mounted=false,speed=0,heading=0,collisionCooldown=0,walkCycle=0;
+  let currentVehicle='rusty',firstPerson=false,mounted=false,speed=0,heading=0,collisionCooldown=0,walkCycle=0;
   function sync() {
+    avatar.setEnabled(!firstPerson&&!(mounted&&currentVehicle==='car'));
     avatar.position.set(body.position.x, mounted ? .62 : 0,body.position.z);
     avatar.rotation.y=heading;
     if(mounted){bike.root.position.set(body.position.x,0,body.position.z);bike.root.rotation.y=heading;}
@@ -34,12 +35,12 @@ export function createPlayer(world) {
     toggleMount() {
       if(!mounted && distance(body.position,bike.root.position)>2.5)return false;
       if(!mounted){body.position.x=bike.root.position.x;body.position.z=bike.root.position.z;heading=bike.root.rotation.y;}
-      mounted=!mounted;speed=0;body.ellipsoid.x=mounted ? .55 : .38;body.ellipsoid.z=mounted ? .7 : .38;
-      if(!mounted){body.moveWithCollisions(new Vector3(Math.cos(heading)*.8,0,-Math.sin(heading)*.8));}
+      mounted=!mounted;speed=0;body.ellipsoid.x=mounted ? (currentVehicle==='car'?1:.55) : .38;body.ellipsoid.z=mounted ? (currentVehicle==='car'?1.25:.7) : .38;
+      if(!mounted){body.moveWithCollisions(new Vector3(Math.cos(heading)*(currentVehicle==='car'?1.5:.8),0,-Math.sin(heading)*(currentVehicle==='car'?1.5:.8)));}
       sync(); return true;
     },
-    setVehicle(id){bike.setVehicle(id);},
-    setFirstPerson(active){if(avatar.isEnabled()===active)avatar.setEnabled(!active);},
+    setVehicle(id){currentVehicle=id;bike.setVehicle(id);sync();},
+    setFirstPerson(active){firstPerson=active;avatar.setEnabled(!active&&!(mounted&&currentVehicle==='car'));},
     update(dt,input,yaw,vehicle,onCollision){
       collisionCooldown=Math.max(0,collisionCooldown-dt);
       const magnitude=Math.hypot(input.x,input.y);
