@@ -11,7 +11,7 @@
     <canvas id="world" aria-label="Pizza Tycoon 3D neighbourhood"></canvas>
     <div id="hud">
       <div class="brand"><span>🍕</span> Pizza Tycoon</div>
-      <div class="stats"><span id="day">Day 1</span><span id="coins">🪙 0</span><span id="orders">0 / 3 orders</span></div>
+      <div class="hud-right"><div class="stats"><span id="day">Day 1</span><span id="coins">🪙 0</span><span id="orders">0 / 3 orders</span></div><button id="options" class="secondary" aria-label="Options"><span aria-hidden="true">⚙</span> <span class="options-label">Options</span></button></div>
     </div>
     <div id="mission"><span id="missionIcon">🍕</span><div><strong id="missionTitle">Make a pizza</strong><small id="missionDetail">Go to the shop counter</small></div><div id="arrow">↑</div></div>
     <div id="deliveryStats" hidden><span>⏱ <b id="timer">0s</b></span><span>🍕 <b id="condition">100%</b></span></div>
@@ -21,7 +21,7 @@
       <button id="mount" class="secondary" hidden>Ride bike</button>
       <button id="action" disabled>Go to shop</button>
     </div>
-    <div id="hint">Drag to look around · WASD / arrows on desktop</div>
+    <div id="hint">Drag to look · Pinch / scroll to zoom · WASD / arrows on desktop</div>
     <div id="toast" role="status" hidden></div>
     <div id="overlay" hidden>
       <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></section>

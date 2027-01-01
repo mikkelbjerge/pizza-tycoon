@@ -2,7 +2,7 @@ import { doughs, sauces, toppings, upgrades, rules, vehicles } from '../config/c
 const $=id=>document.getElementById(id);
 const allIngredients=[...doughs,...sauces,...toppings];
 const ingredient=id=>allIngredients.find(i=>i.id===id);
-export function createUI(game, onChange, onModal) {
+export function createUI(game, onChange, onModal, settings) {
   let open=false, mode=null, toastTimer;
   const panel=$('panel');
   const iconLabel=id=>{const i=ingredient(id);return i.icon+' '+i.label;};
@@ -14,6 +14,21 @@ export function createUI(game, onChange, onModal) {
   }
   function close(){open=false;mode=null;$('overlay').hidden=true;onModal(false);}
   function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400);}
+  function optionsPanel(){
+    show('Camera options',
+      '<label class="camera-option"><span>Invert horizontal camera<small>Reverse left and right</small></span><input type="checkbox" id="invertHorizontal"></label>'+
+      '<label class="camera-option"><span>Invert vertical camera<small>Reverse up and down</small></span><input type="checkbox" id="invertVertical"></label>'+
+      '<p class="note">Pinch apart or scroll up to zoom in all the way to first person. Pinch together or scroll down to zoom out.</p>'+
+      '<p id="cameraSaveStatus" class="note" role="status"></p><div class="foot"><button id="resume">Resume game</button></div>', 'options');
+    for (const name of ['invertHorizontal', 'invertVertical']) {
+      const toggle=$(name);
+      toggle.checked=settings.values[name];
+      toggle.onchange=()=>{
+        $('cameraSaveStatus').textContent=settings.set(name,toggle.checked) ? '' : 'Settings will last until you reload.';
+      };
+    }
+    $('resume').onclick=close;
+  }
   function shopPanel(){
     const p=game.progress;
     show('🍕 Your pizza shop',
@@ -60,5 +75,5 @@ export function createUI(game, onChange, onModal) {
     $('action').textContent=delivering?(atCustomer?'Deliver pizza':'Find customer'):(atShop?'Open shop':'Go to shop');
     $('action').disabled=delivering?!atCustomer:!atShop||mounted;
   }
-  return {get open(){return open;},get mode(){return mode;},shopPanel,deliveryResult,update,toast,close};
+  return {get open(){return open;},get mode(){return mode;},shopPanel,optionsPanel,deliveryResult,update,toast,close};
 }

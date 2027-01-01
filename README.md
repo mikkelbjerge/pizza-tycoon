@@ -20,6 +20,7 @@ Production build: `npm run build`, then `npm run preview`.
 
 - Walk with the joystick; drag the 3D view to rotate the camera. Tap Run to toggle running.
 - On desktop, use WASD/arrows, Shift to run, Q/R or mouse drag to turn the camera.
+- Open Options to invert horizontal or vertical camera rotation independently. Camera settings are saved on this device. Pinch apart / scroll up to zoom into first person; pinch together / scroll down to zoom back out.
 - Open the shop, match the recipe, bake, walk to your bicycle and tap Ride.
 - Follow the destination arrow. At the yellow delivery marker, tap Deliver pizza. Return to the shop and get off the bike.
 - Complete three deliveries to close the day. Upgrade with coins. A sport bike unlocks on day 2; a golden shop sign unlocks after three perfect deliveries.

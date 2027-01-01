@@ -14,6 +14,7 @@ Milestones 1–5 are authorised for autonomous implementation. Checked items are
 - [x] Create a placeholder neighbourhood, shop and three customer destinations with collision geometry.
 - [x] Introduce one playable blocky character, walking and running.
 - [x] Implement left virtual joystick, right drag camera, camera-relative movement, desktop controls and collision handling.
+- [x] Add independently saved camera inversion options and pinch/wheel first-person zoom.
 - **Gate:** Player freely explores the neighbourhood, enters/exits shop and navigates reliably using touch; camera and movement work together; acceptable iPad frame rate.
 
 ## 3. Vehicle gameplay

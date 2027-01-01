@@ -39,6 +39,7 @@ export function createPlayer(world) {
       sync(); return true;
     },
     setVehicle(id){bike.setVehicle(id);},
+    setFirstPerson(active){if(avatar.isEnabled()===active)avatar.setEnabled(!active);},
     update(dt,input,yaw,vehicle,onCollision){
       collisionCooldown=Math.max(0,collisionCooldown-dt);
       const magnitude=Math.hypot(input.x,input.y);

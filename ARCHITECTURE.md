@@ -51,7 +51,7 @@ pizza-tycoon/
 - Save automatically after successful delivery, purchase, achievement unlock and day transition. Interrupted deliveries restart; do not award duplicate coins or duplicate order completion.
 - Keep save/load isolated. Use a simple versioned save format; handle absent or invalid saves safely.
 - Define vehicle attributes, ingredients, order content, rewards, days, milestones, achievements and upgrade requirements in configuration rather than hardcoding them into UI or engine code.
-- Fixed isometric shop-management camera and close-up preparation camera; third-person movement camera with virtual joystick (left) and manual drag rotation (right). Support desktop controls for development.
+- Fixed isometric shop-management camera and close-up preparation camera; third-person movement camera with virtual joystick (left) and manual drag rotation (right). Movement camera supports zoom through to first person (hide the avatar at eye level), pinch and wheel gestures, and separately persisted horizontal/vertical inversion preferences. Support desktop controls for development.
 
 ## Quality constraints
 

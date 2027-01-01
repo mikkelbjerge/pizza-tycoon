@@ -57,3 +57,15 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,3vw,30px)}h3{font-size:17px}
 #loading{position:absolute;inset:0;background:#e9efdb;display:grid;place-items:center;text-align:center;font-size:24px;padding:30px}
 @media(max-height:500px){#panel{padding:11px 16px}.panel-head{margin-bottom:6px}.pizza-layout{margin:8px 0}.choice-group{margin-bottom:4px}.ingredient{min-height:34px;padding:3px 8px}.ingredients{margin-top:3px}.foot{margin-top:8px}.brand,.stats{padding:7px 10px}#mission,#deliveryStats{top:60px}}
 @media(max-width:600px){.brand{font-size:13px}.stats{gap:7px;padding:8px}.stats span+span{padding-left:7px}#mission{max-width:70%}.actions button{padding:11px 12px}.pizza-layout{grid-template-columns:1fr}.pizza-preview{display:none}.upgrade-grid{grid-template-columns:1fr}.reward-grid{gap:4px}#hint{display:none}}
+
+.hud-right{display:flex;align-items:center;gap:8px;min-width:0}
+#options{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:8px 12px;min-width:44px;min-height:44px;font-size:clamp(12px,1.8vw,16px)}
+#options span:first-child{font-size:21px;line-height:1}
+.camera-option{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e4dcc8;padding:14px 0;cursor:pointer}
+.camera-option small{display:block;color:#61776b;font-size:13px;font-weight:500;margin-top:3px}
+.camera-option input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;border-radius:20px;background:#a5b7ac;margin:0;position:relative;cursor:pointer;transition:background .15s}
+.camera-option input::before{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s}
+.camera-option input:checked{background:#388a67}
+.camera-option input:checked::before{transform:translateX(22px)}
+.camera-option input:focus-visible{outline:2px solid #388a67;outline-offset:3px}
+@media(max-width:600px){#options .options-label{display:none}#options{padding:8px;justify-content:center}.hud-right{gap:4px}#hud{gap:5px}}
