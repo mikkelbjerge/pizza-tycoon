@@ -103,7 +103,7 @@ it('faces every physical door toward the nearest sidewalk and connects the entra
   createWorld(scene);
   // Decoration is batched by material. Recover each box centre from its 24 vertices.
   function boxCentres(shade){
-    const mesh=scene.meshes.find(m=>m.material?.name===shade);
+    const mesh=scene.meshes.find(m=>m.material?.name===shade&&!m.parent);
     const matrix=mesh.computeWorldMatrix(true),positions=mesh.getVerticesData('position');
     const centres=[];
     for(let i=0;i<positions.length;i+=72){
@@ -162,5 +162,31 @@ it('keeps a seated scooter rider still while the wheels turn, then restores walk
   expect(player.toggleMount()).toBe(true);
   for(let i=0;i<45;i++)player.update(1/60,move,0,'rusty',()=>{});
   expect(hips[0].rotation.x).not.toBeCloseTo(hips[1].rotation.x,3);
+  scene.dispose();engine.dispose();
+});
+
+it('shows each shop upgrade independently without changing the solid shop footprint',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  const world=createWorld(scene),player=createPlayer(world);
+  const groups={sign:'golden sign details',counter:'improved counter details',oven:'better oven details',renovation:'renovation trim',expansion:'outdoor seating'};
+  const colliders=()=>scene.meshes.filter(m=>m.checkCollisions).map(m=>[m.name,m.position.asArray(),m.getBoundingInfo().boundingBox.extendSize.asArray()]);
+  const before=colliders();
+  for(const [id,name] of Object.entries(groups)){
+    world.setUpgrades({day:1,purchased:[id]});
+    for(const [key,label] of Object.entries(groups)){
+      const node=scene.getTransformNodeByName(label);
+      expect(node.isEnabled()).toBe(key===id);
+      expect(node.getChildMeshes().length).toBeGreaterThan(0);
+    }
+    expect(colliders()).toEqual(before);
+  }
+  world.setUpgrades({day:20,purchased:Object.keys(groups)});
+  expect(scene.meshes.filter(m=>m.isEnabled()&&m.isVisible).length).toBeLessThan(180);
+  // Walk straight into the open entrance and reach the original counter area.
+  scene.collisionsEnabled=true;
+  scene.meshes.forEach(m=>m.computeWorldMatrix(true));
+  for(let i=0;i<50;i++)player.update(1/60,{x:0,y:-1,run:false},0,'rusty',()=>{});
+  expect(player.position.z).toBeLessThan(-5);
+  expect(Math.abs(player.position.x+12)).toBeLessThan(.65);
   scene.dispose();engine.dispose();
 });

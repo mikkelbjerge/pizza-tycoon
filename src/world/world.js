@@ -6,7 +6,9 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { Color3 } from '@babylonjs/core/Maths/math.color.js';
-import { customers, shop, streets } from '../config/content.js';
+import { customers, streets } from '../config/content.js';
+
+import { createShop } from './shop.js';
 
 export function createWorld(scene) {
   const materials = new Map();
@@ -99,52 +101,9 @@ export function createWorld(scene) {
   }
   customers.forEach(house);
   [[-39,-38],[-39,18],[-18,38],[38,12],[39,-19],[10,40],[21,-16],[-24,6],[9,9],[-8,19],[38,38],[-16,-39]].forEach(([x,z])=>tree(x,z));
-  // Open-front shop: accessible interior, counter and a visible upgrade sign.
-  box('shop floor',shop.x,.05,shop.z,10,.1,8,'#e5d7af');
-  const back=box('shop back',shop.x,1.5,shop.z-4,10,3,.35,'#f3db9e',true);
-  const left=box('shop left',shop.x-5,1.5,shop.z,.35,3,8,'#f3db9e',true);
-  const right=box('shop right',shop.x+5,1.5,shop.z,.35,3,8,'#f3db9e',true);
-  box('awning',shop.x,3.1,shop.z-3.7,10,.35,1.4,'#e76744');
-  for(let i=0;i<10;i++)box('striped canopy',shop.x-4.5+i,3.12,shop.z-2.9,1,.22,1.6,i%2?'#fff0ca':'#d94f38');
-  for(const x of [-4.6,4.6])box('corner trim',shop.x+x,1.52,shop.z+3.9,.26,3.04,.26,'#ce7750');
-  // Tile the accessible interior without adding colliders.
-  for(let i=0;i<10;i++)for(let j=0;j<8;j++)box('floor tile',shop.x-4.5+i,.106,shop.z-3.5+j,.97,.015,.97,(i+j)%2?'#f5e3bd':'#e9cfa2');
-  const sign = box('pizza sign',shop.x,3.6,shop.z-3.5,3.6,.8,.25,'#f4cb76');
-  const pizza = cylinder('pizza emblem',shop.x,3.65,shop.z-3.31,.7,.13,'#ea9547');
-  pizza.rotation.x = Math.PI/2;
-  for(const [x,y] of [[-.17,.13],[.15,.08],[.02,-.16]]) {
-    const topping=cylinder('pizza logo topping',shop.x+x,3.65+y,shop.z-3.22,.13,.06,'#ba4934');
-    topping.rotation.x=Math.PI/2;
-  }
-  for(const x of [-1.15,1.15])box('sign accent',shop.x+x,3.65,shop.z-3.32,.68,.12,.05,'#b85c33');
-  box('counter',shop.x,.55,shop.z-1.6,5.5,1.1,1.2,'#d78557',true);
-  const counterTop=box('counter top',shop.x,1.15,shop.z-1.6,5.65,.18,1.4,'#f9eee2');
-  const oven=box('oven',shop.x-3.6,.8,shop.z-2.8,1.4,1.6,1.2,'#526675',true);
-  box('oven door',shop.x-3.6,.8,shop.z-2.15,1,.65,.1,'#243444');
-  box('oven handle',shop.x-3.6,1.04,shop.z-2.08,.75,.08,.12,'#bcc6c8');
-  for(let i=0;i<3;i++)box('ingredient tray',shop.x-1.6+i*.8,1.29,shop.z-1.75,.65,.13,.55,['#e7c457','#d76550','#9aae64'][i]);
-  for(let i=0;i<3;i++)box('takeout carton',shop.x+1.9,1.28+i*.1,shop.z-1.7,.74,.1,.69,'#e8c99a');
-  box('register',shop.x+2.1,1.44,shop.z-1.12,.47,.42,.3,'#354f58');
-  for (let i=0;i<5;i++) box('parking stripe',shop.bikeX+i*.45-1,.04,shop.bikeZ+1.5,.15,.07,1,'#f3e8b6');
-  const seating=new TransformNode('outdoor seating',scene);
-  seating.position.set(shop.x+3.1,0,shop.z+2.2);
-  cylinder('table pedestal',0,.43,0,.2,.86,'#795a45',seating);
-  cylinder('table top',0,.9,0,1.3,.14,'#f3bd61',seating);
-  for(const x of [-.9,.9]){
-    box('chair seat',x,.43,0,.5,.13,.55,'#d46c47',false,seating);
-    box('chair back',x,.7,-.23,.5,.52,.11,'#d46c47',false,seating);
-    for(const dx of [-.17,.17])for(const z of [-.18,.18])box('chair leg',x+dx,.19,z,.09,.38,.09,'#835d43',false,seating);
-  }
-  seating.setEnabled(false);
-  const celebration=new TransformNode('day 20 celebration',scene);
-  celebration.position.set(shop.x,4.2,shop.z-3.5);
-  cylinder('trophy foot',0,.06,0,.6,.12,'#db9d30',celebration);
-  cylinder('trophy stem',0,.24,0,.16,.25,'#f5c34a',celebration);
-  cylinder('trophy cup',0,.53,0,.35,.42,'#f5c34a',celebration,.8);
-  for(const x of [-.47,.47])ball('trophy handle',x,.55,0,.23,'#f5c34a',celebration);
-  celebration.setEnabled(false);
+  const shop=createShop({scene,box,cylinder,ball,material});
   // Batch non-interactive static decoration by material to limit iPad draw calls.
-  const movable=new Set([sign,counterTop,oven,back,left,right]);
+  const movable=new Set(shop.dynamic);
   const batches=new Map();
   for(const m of scene.meshes){
     if(m.parent||m.checkCollisions||movable.has(m))continue;
@@ -160,13 +119,6 @@ export function createWorld(scene) {
   return { box, ball, cylinder, material, scene, marker,
     setDestination(customer) { marker.setEnabled(!!customer); if (customer) marker.position.set(customer.x,0,customer.z); },
     animate(time){beacon.position.y=2.6+Math.sin(time*3)*.22;ring.scaling.setAll(1+Math.sin(time*3)*.06);},
-    setUpgrades(p) {
-      const owned=id=>p.purchased.includes(id);
-      sign.material=material(owned('sign')?'#ffbf2f':'#f4cb76');
-      counterTop.material=material(owned('counter')?'#b8e3d8':'#f9eee2');
-      oven.material=material(owned('oven')?'#e26f43':'#526675');
-      for(const wall of [back,left,right])wall.material=material(owned('renovation')?'#ace0b7':'#f3db9e');
-      seating.setEnabled(owned('expansion'));celebration.setEnabled(p.day>=20);
-    }
+    setUpgrades:shop.setUpgrades
   };
 }

@@ -68,6 +68,14 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Rotate each house facade toward the nearest sidewalk; add paved entrance paths and align delivery markers. Street clearance and geometry tests pass.
 - [x] Corrected entrances verified on iPad by Product Owner (2027-01-02).
 
+## 8. Incremental visual polish — shop first (approved 2027-01-02)
+
+- [x] Improve the storefront, interior and equipment with original blocky low-poly details. Keep the open entrance, gameplay layout and collision footprint.
+- [x] Give each of the five existing shop upgrades distinct visible improvements without changing progression, save format or prices.
+- [x] Automated upgrade visibility, collision, entrance and mesh-budget checks; production build passes.
+- [ ] Verify on physical iPad: shop readability, navigation, upgrade appearances and performance.
+- **Gate:** Shop visual approval before work on neighbourhood, lighting, characters, vehicles or interface polish. No gameplay expansion in this milestone.
+
 ## Future backlog (not MVP)
 
 World expansion and side missions; character customisation; additional vehicles, ingredients and shop upgrades; progressive operating costs/inventory; optional employee automation. Prioritise from playtesting rather than designing or implementing now.
