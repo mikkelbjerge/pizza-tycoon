@@ -3,6 +3,8 @@ import { doughs, sauces, toppings, upgrades, rules, vehicles, availableIngredien
 const $=id=>document.getElementById(id);
 const allIngredients=[...doughs,...sauces,...toppings];
 const ingredient=id=>allIngredients.find(i=>i.id===id);
+const meter=(value,max,label)=>'<progress max="'+max+'" value="'+Math.min(value,max)+'" aria-label="'+label+'"></progress>';
+const status=(label,kind='')=>'<span class="status '+kind+'">'+label+'</span>';
 export function createUI(game, onChange, onModal, settings, feedback) {
   let open=false, mode=null, toastTimer;
   const panel=$('panel');
@@ -19,8 +21,10 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   const iconLabel=id=>icon(id)+ingredient(id).label;
   function show(title,contents,view='shop') {
     mode=view;
+    panel.dataset.view=view;
     open=true; $('overlay').hidden=false; onModal(true);
     panel.innerHTML='<header class="panel-head"><h2 id="panelTitle">'+title+'</h2><button class="secondary" id="closePanel" aria-label="Close">✕</button></header>'+contents;
+    panel.scrollTop=0;
     $('closePanel').onclick=close;
   }
   function close(){open=false;mode=null;$('overlay').hidden=true;onModal(false);}
@@ -46,15 +50,16 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   }
   function dailyCard(){
     const d=game.dailyObjective,p=game.progress;
-    return d?'<div class="order-card"><h3>Daily challenge</h3><p class="note">'+d.name+' · '+Math.min(d.value(p),d.target)+' / '+d.target+' · '+(p.dailyClaimed?'✓ Rewarded':'🪙 '+d.coins)+'</p></div>':'';
+    return d?'<section class="challenge"><div class="card-heading"><h3>🎯 Daily challenge</h3>'+status(p.dailyClaimed?'✓ Rewarded':'🪙 '+d.coins,p.dailyClaimed?'complete':'reward')+'</div><p>'+d.name+'</p><div class="meter-row">'+meter(d.value(p),d.target,'Daily challenge progress')+'<span>'+Math.min(d.value(p),d.target)+' / '+d.target+'</span></div></section>':'';
   }
   function shopPanel(){
     const p=game.progress;
     show('🍕 Your pizza shop',
-      '<p class="note">Day '+p.day+' · 🪙 '+p.coins+' · '+p.dailyOrders+' orders delivered</p>'+dailyCard()+
-      '<div class="shop-actions"><button id="prepare">🍕 '+(p.day>=4?'Order board':'Make pizza')+'</button><button id="upgrades" class="secondary">🏪 Upgrades</button><button id="objectives" class="secondary">🏆 Achievements</button></div>'+
-      '<div class="foot"><button id="endDay" class="secondary" '+(p.dailyOrders<rules.ordersPerDay||game.phase!=='ready'?'disabled':'')+'>Close day</button></div>'+
-      (p.dailyOrders<rules.ordersPerDay?'<p class="note">Complete '+(rules.ordersPerDay-p.dailyOrders)+' more order(s) to close today.</p>':'<p class="note">You can close the day or keep delivering!</p>'));
+      '<div class="shop-summary"><div><small>Day</small><b>'+p.day+'</b></div><div><small>Coins</small><b>🪙 '+p.coins+'</b></div><div class="shop-goal"><small>Orders today</small><b>'+p.dailyOrders+' / '+rules.ordersPerDay+'</b>'+meter(p.dailyOrders,rules.ordersPerDay,'Daily order progress')+'</div></div>'+dailyCard()+
+      '<div class="shop-actions"><button id="prepare"><span aria-hidden="true">🍕</span>'+(p.day>=4?'Order board':'Make pizza')+'</button><button id="upgrades" class="secondary"><span aria-hidden="true">🏪</span>Upgrades</button><button id="objectives" class="secondary"><span aria-hidden="true">🏆</span>Achievements</button></div>'+
+      '<div class="foot shop-footer">'+
+      (p.dailyOrders<rules.ordersPerDay?'<p class="note">'+(rules.ordersPerDay-p.dailyOrders)+' more '+(rules.ordersPerDay-p.dailyOrders===1?'order':'orders')+' to close today.</p>':'<p class="note">Daily goal complete! Keep delivering or close the day.</p>')+
+      '<button id="endDay" class="secondary" '+(p.dailyOrders<rules.ordersPerDay||game.phase!=='ready'?'disabled':'')+'>Close day</button></div>');
     $('upgrades').onclick=()=>upgradePanel();
     $('objectives').onclick=objectivesPanel;
     $('prepare').onclick=()=>p.day>=4?orderBoard():pizzaPanel();
@@ -71,12 +76,12 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   function upgradePanel(category='vehicle'){
     const p=game.progress;
     const tabs=[['vehicle','Vehicles'],['shop','Shop'],['ingredient','Premium ingredients']];
-    show('Upgrades','<p class="note">🪙 '+p.coins+' coins</p><div class="ingredients">'+tabs.map(([id,label])=>'<button class="secondary '+(category===id?'selected':'')+'" data-category="'+id+'">'+label+'</button>').join('')+'</div>'+
+    show('Upgrades','<div class="balance">🪙 '+p.coins+' coins</div><div class="tabs" aria-label="Upgrade categories">'+tabs.map(([id,label])=>'<button class="secondary '+(category===id?'selected':'')+'" aria-pressed="'+(category===id)+'" data-category="'+id+'">'+label+'</button>').join('')+'</div>'+
       '<div class="upgrade-grid">'+upgrades.filter(u=>u.category===category).map(u=>{
         const owned=p.purchased.includes(u.id),unlocked=u.available(p);
-        return '<article class="upgrade"><div class="art">'+u.icon+'</div><h3>'+u.name+'</h3><p>'+u.description+'</p><p>'+(!unlocked?'🔒 '+u.requirement:owned?'✓ Owned':'🪙 '+u.price)+'</p><button data-buy="'+u.id+'" '+(owned||!unlocked||p.coins<u.price?'disabled':'')+'>'+(owned?'Owned':!unlocked?'Locked':'Buy upgrade')+'</button></article>';
+        return '<article class="upgrade '+(owned?'owned':!unlocked?'locked':'')+'"><div class="card-heading"><div class="art" aria-hidden="true">'+u.icon+'</div>'+status(owned?'✓ Owned':!unlocked?'🔒 Locked':'🪙 '+u.price,owned?'complete':!unlocked?'':'reward')+'</div><h3>'+u.name+'</h3><p>'+u.description+'</p><p class="requirement">'+(!owned&&!unlocked?u.requirement:!owned&&p.coins<u.price?'Need '+(u.price-p.coins)+' more coins':'')+'</p><button data-buy="'+u.id+'" '+(owned||!unlocked||p.coins<u.price?'disabled':'')+'>'+(owned?'Purchased':!unlocked?'Locked':'Buy upgrade')+'</button></article>';
       }).join('')+'</div>'+
-      (category==='vehicle'?'<div class="ingredients">'+Object.entries(vehicles).filter(([id])=>id==='rusty'||p.purchased.includes(id)).map(([id,v])=>'<button class="secondary" data-vehicle="'+id+'" '+(p.vehicle===id?'disabled':'')+'>'+v.name+(p.vehicle===id?' ✓':'')+'</button>').join('')+'</div>':'')+
+      (category==='vehicle'?'<h3>Choose your ride</h3><div class="ingredients">'+Object.entries(vehicles).filter(([id])=>id==='rusty'||p.purchased.includes(id)).map(([id,v])=>'<button class="secondary" data-vehicle="'+id+'" '+(p.vehicle===id?'disabled':'')+'>'+v.name+(p.vehicle===id?' ✓':'')+'</button>').join('')+'</div>':'')+
       '<div class="foot"><button id="backShop" class="secondary">Back</button></div>');
     panel.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>upgradePanel(b.dataset.category));
     panel.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{if(game.buy(b.dataset.buy)){feedback.play('upgrade');onChange();upgradePanel(category);toast('Upgrade purchased!');}});
@@ -87,7 +92,7 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     const p=game.progress;
     show('🏆 Achievements',dailyCard()+'<div class="objective-list">'+game.achievements.map(a=>{
       const done=p.completed.includes(a.id);
-      return '<div class="objective-row"><div><strong>'+ (done?'✓ ':'')+a.name+'</strong><p class="note">'+(a.description+' · '+(a.unlock?'Unlock '+a.unlock:'🪙 '+a.coins+' coins'))+'</p></div><div>'+Math.min(a.value(p),a.target)+' / '+a.target+'</div></div>';
+      return '<article class="objective-row '+(done?'complete':'')+'"><div class="card-heading"><strong>'+(done?'✓ ':'')+a.name+'</strong>'+status(a.unlock?'🔓 '+a.unlock:'🪙 '+a.coins,done?'complete':'reward')+'</div><p class="note">'+a.description+'</p><div class="meter-row">'+meter(a.value(p),a.target,a.name+' progress')+'<span>'+Math.min(a.value(p),a.target)+' / '+a.target+'</span></div></article>';
     }).join('')+'</div><div class="foot"><button id="backShop" class="secondary">Back</button></div>');
     $('backShop').onclick=shopPanel;
   }
@@ -99,8 +104,8 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   function pizzaPanel(){
     const order=game.order, selection={dough:null,sauce:null,toppings:[]};
     const options=(label,items,field)=>'<div class="choice-group"><h3>'+label+'</h3><div class="ingredients">'+items.map(i=>'<button class="ingredient" data-field="'+field+'" data-id="'+i.id+'" aria-pressed="false">'+icon(i.id)+i.label+'</button>').join('')+'</div></div>';
-    show('Make a pizza','<div class="order-card"><h3>Order for '+order.customer.name+'</h3><div class="ingredients">'+[order.dough,order.sauce,...order.toppings].map(id=>'<span class="request">'+iconLabel(id)+'</span>').join('')+'</div></div>'+
-      '<div class="pizza-layout"><canvas id="pizzaPreview" class="pizza-preview" width="640" height="640" role="img" aria-label="Pizza preview"></canvas><div>'+options('Dough',availableIngredients(doughs,game.progress),'dough')+options('Sauce',availableIngredients(sauces,game.progress),'sauce')+options('Toppings',availableIngredients(toppings,game.progress),'toppings')+'</div></div><p id="pizzaFeedback" class="note">Match the customer’s order.</p><div class="foot"><button class="secondary" id="backShop">Back</button><button id="bake">Bake pizza 🍕</button></div>','pizza');
+    show('Make a pizza','<div class="order-card recipe"><h3>Order for '+order.customer.name+'</h3><div class="ingredients">'+[order.dough,order.sauce,...order.toppings].map(id=>'<span class="request">'+iconLabel(id)+'</span>').join('')+'</div></div>'+
+      '<div class="pizza-layout"><canvas id="pizzaPreview" class="pizza-preview" width="640" height="640" role="img" aria-label="Pizza preview"></canvas><div>'+options('Dough',availableIngredients(doughs,game.progress),'dough')+options('Sauce',availableIngredients(sauces,game.progress),'sauce')+options('Toppings',availableIngredients(toppings,game.progress),'toppings')+'</div></div><div class="foot pizza-footer"><p id="pizzaFeedback" role="status" class="note">Match the customer’s order.</p><div class="footer-buttons"><button class="secondary" id="backShop">Back</button><button id="bake">Bake pizza 🍕</button></div></div>','pizza');
     function refresh(){
       panel.querySelectorAll('[data-field]').forEach(b=>{const value=selection[b.dataset.field];const active=Array.isArray(value)?value.includes(b.dataset.id):value===b.dataset.id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
       const preview=$('pizzaPreview');
@@ -111,18 +116,23 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     panel.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const {field,id}=b.dataset;if(field==='toppings')selection.toppings=selection.toppings.includes(id)?selection.toppings.filter(t=>t!==id):[...selection.toppings,id];else selection[field]=selection[field]===id?null:id; refresh();});
     refresh();
     $('backShop').onclick=game.progress.day>=4?orderBoard:shopPanel;
-    $('bake').onclick=()=>{if(game.bake(selection)){feedback.play('bake');onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else $('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';};
+    $('bake').onclick=()=>{if(game.bake(selection)){feedback.play('bake');onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else {$('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';$('pizzaFeedback').classList.add('error');}};
   }
   function deliveryResult(result){
-    show('🎉 Pizza delivered!','<p class="note">'+result.customer+' · '+Math.round(result.seconds)+' seconds · '+result.condition+'% pizza condition</p><div class="reward-grid"><div>Delivery<b>+'+result.base+'</b></div><div>Speed<b>+'+result.speed+'</b></div><div>Condition<b>+'+result.quality+'</b></div></div><div class="total">🪙 +'+(result.total+result.bonus)+'</div>'+result.events.map(e=>'<p class="note">🏆 '+e.name+(e.coins?' · +'+e.coins+' coins':' · Unlocked '+e.unlock)+'</p>').join('')+'<div class="foot"><button id="continue">Keep going</button></div>');
+    show('🎉 Pizza delivered!','<p class="note">'+result.customer+' · '+Math.round(result.seconds)+' seconds · '+result.condition+'% pizza condition</p><div class="reward-grid"><div>Delivery<b>+'+result.base+'</b></div><div>Speed<b>+'+result.speed+'</b></div><div>Condition<b>+'+result.quality+'</b></div></div><div class="total"><small>Total earned</small><strong>🪙 +'+(result.total+result.bonus)+'</strong></div>'+result.events.map(e=>'<p class="note">🏆 '+e.name+(e.coins?' · +'+e.coins+' coins':' · Unlocked '+e.unlock)+'</p>').join('')+'<div class="foot"><button id="continue">Keep going</button></div>');
     $('continue').onclick=close;
   }
   const setText=(id,text)=>{const element=$(id);if(element.textContent!==text)element.textContent=text;};
   function update({ atShop, atCustomer, nearBike, mounted, bearing }) {
     const p=game.progress, delivering=game.phase==='delivery';
     setText('day','Day '+p.day);setText('coins','🪙 '+p.coins);setText('orders',p.dailyOrders+' / '+rules.ordersPerDay+' orders');
+    const ordersProgress=$('ordersProgress'),conditionProgress=$('conditionProgress');
+    const orderValue=Math.min(p.dailyOrders,rules.ordersPerDay);
+    if(ordersProgress.value!==orderValue)ordersProgress.value=orderValue;
+    if(conditionProgress.value!==game.condition){conditionProgress.value=game.condition;conditionProgress.dataset.quality=game.condition>=75?'good':game.condition>=40?'fair':'poor';}
     setText('missionIcon',delivering?'📦':'🍕');
     setText('missionTitle',delivering?'Deliver to '+game.order.customer.name:'Return to your shop');
+    $('mission').classList.toggle('at-target',delivering?atCustomer:atShop&&!mounted);
     setText('missionDetail',delivering?(atCustomer?'Tap Deliver pizza':mounted?'Follow the arrow':'Ride your bike or walk'):(atShop?'Tap Open shop':'Follow the arrow to the counter'));
     $('arrow').style.transform='rotate('+bearing+'rad)';
     $('deliveryStats').hidden=!delivering;

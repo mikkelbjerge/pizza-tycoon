@@ -96,7 +96,7 @@ export function createInput(canvas, joystick, knob, runButton, settings = () => 
   });
   window.addEventListener('keyup', e=>keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur',reset);
-  runButton.addEventListener('click',()=>{running=!running;runButton.classList.toggle('selected',running);runButton.textContent=running?'Walk':'Run';});
+  runButton.addEventListener('click',()=>{running=!running;runButton.classList.toggle('selected',running);runButton.textContent=running?'Walk':'Run';runButton.setAttribute('aria-pressed',String(running));});
   return { reset, sample(dt) {
     const k=(...names)=>names.some(n=>keys.has(n))?1:0;
     const dx=x+k('d','arrowright')-k('a','arrowleft'), dy=y+k('w','arrowup')-k('s','arrowdown');

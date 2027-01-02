@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#295b52" />
+  <meta name="theme-color" content="#245447" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -15,23 +15,23 @@
   <main id="game">
     <canvas id="world" aria-label="Pizza Tycoon 3D neighbourhood"></canvas>
     <div id="hud">
-      <div class="brand"><span>🍕</span> Pizza Tycoon</div>
-      <div class="hud-right"><div class="stats"><span id="day">Day 1</span><span id="coins">🪙 0</span><span id="orders">0 / 3 orders</span></div><button id="options" class="secondary" aria-label="Options"><span aria-hidden="true">⚙</span> <span class="options-label">Options</span></button></div>
+      <div class="brand"><span aria-hidden="true">🍕</span><strong>Pizza Tycoon</strong></div>
+      <div class="hud-right"><div class="stats"><span id="day">Day 1</span><span id="coins">🪙 0</span><div class="hud-progress"><span id="orders">0 / 3 orders</span><progress id="ordersProgress" max="3" value="0" aria-label="Daily order progress"></progress></div></div><button id="options" class="secondary" aria-label="Options"><span aria-hidden="true">⚙</span> <span class="options-label">Options</span></button></div>
     </div>
-    <div id="mission"><span id="missionIcon">🍕</span><div><strong id="missionTitle">Make a pizza</strong><small id="missionDetail">Go to the shop counter</small></div><div id="arrow">↑</div></div>
-    <div id="deliveryStats" hidden><span>⏱ <b id="timer">0s</b></span><span>🍕 <b id="condition">100%</b></span></div>
+    <div id="mission"><span id="missionIcon">🍕</span><div><strong id="missionTitle">Make a pizza</strong><small id="missionDetail">Go to the shop counter</small></div><div id="arrow" aria-hidden="true">↑</div></div>
+    <div id="deliveryStats" hidden><div class="delivery-time"><span>⏱ <b id="timer">0s</b></span><small>Delivery time</small></div><div class="hud-progress"><span>🍕 <b id="condition">100%</b></span><progress id="conditionProgress" max="100" value="100" aria-label="Pizza condition"></progress></div></div>
     <div id="joystick" aria-label="Movement joystick"><div id="knob"></div></div>
     <div class="actions">
-      <button id="run" class="secondary">Run</button>
+      <button id="run" class="secondary" aria-pressed="false">Run</button>
       <button id="mount" class="secondary" hidden>Ride bike</button>
       <button id="action" disabled>Go to shop</button>
     </div>
-    <div id="hint">Drag to look · Pinch / scroll to zoom · WASD / arrows on desktop</div>
+    <div id="hint"><span class="touch-hint">Drag to look · Pinch to zoom</span><span class="desktop-hint">WASD / arrows · Drag to look · Scroll to zoom</span></div>
     <div id="toast" role="status" hidden></div>
     <div id="overlay" hidden>
       <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></section>
     </div>
-    <div id="loading">Opening your pizza shop…</div>
+    <div id="loading"><span>🍕 Opening your pizza shop…</span></div>
   </main>
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -109,8 +109,16 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 
 - [x] Textured delivery uniform, original friendly face and pizza branding. Diamond-frame bicycles, rusty/sport/electric accents, wheel rims and treads; refined scooter and car with matching delivery boxes.
 - [x] Batch rigid parts by material within animation pivots; retain existing colliders, wheel rotations, poses, controls, vehicle performance and progression. Six compact offline textures; 48 automated tests and build pass.
-- [ ] Physical iPad appearance, animations and performance verification.
-- **Next:** Interface polish after approval; no gameplay expansion.
+- [x] Character and vehicle visuals verified by Product Owner (2027-01-02); numerical iPad performance measurements not supplied.
+- **Gate:** Interface polish authorised.
+
+## 13. Interface visual polish (approved 2027-01-02)
+
+- [x] Unified pizzeria palette and high-contrast HUD; progress bars for orders, pizza condition, daily objectives and achievements; prominent shop activities, visible upgrade costs, requirements and ownership, selected ingredients and delivery rewards.
+- [x] Responsive menu layouts, safe-area spacing, touch targets of at least 44 px, sticky pizza actions and scrollable long menus. Preserve gameplay, controls, settings, saved data and all existing actions.
+- [x] Automated UI event-flow, progression and settings checks; all 51 tests and production build pass.
+- [ ] Verify actual iPad/iPhone interface appearance, tap targets, scrolling, HUD legibility and sustained performance; no visual browser preview available in development environment.
+- **Gate:** Interface acceptance, then final release regression/installation checks. Do not introduce new content without approval.
 
 ## Future backlog (not MVP)
 
