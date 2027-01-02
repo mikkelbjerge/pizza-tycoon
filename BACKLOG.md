@@ -1,6 +1,6 @@
 # Pizza Tycoon — implementation backlog
 
-Milestones 1–7 are authorised. Checked items are implemented. The Product Owner approved the core and expanded gameplay after physical iPad playtests on 2027-01-01. Final iPad acceptance test completed; release accepted with one non-blocking visual issue (2027-01-01).
+Version 1.0 approved by the Product Owner (2027-01-02). Checked items are implemented or accepted, as stated. The Product Owner approved the core and expanded gameplay after physical iPad playtests on 2027-01-01. Final iPad acceptance test completed; release accepted with one non-blocking visual issue (2027-01-01).
 
 ## 1. Project foundation
 
@@ -120,13 +120,13 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Interface update verified by Product Owner (2027-01-02); numerical device performance measurements not supplied.
 - **Gate:** Interface accepted; proceed to final release checks.
 
-## 14. Final release checks
+## 14. Final release checks — version 1.0 approved
 
 - [x] All 52 automated tests pass, including 63 deliveries through day 21 with saves reloaded after deliveries, purchases and day transitions, all upgrades purchased and no duplicate delivery rewards.
 - [x] Production build passes; all 78 files (1.92 MiB) precached; manifest, icon dimensions and all three texture budgets verified. Deployed interface loads; cloud browser lacks WebGL, so no live 3D performance check was possible there.
-- [ ] Physical iPad: confirm controls, pizza art, delivering, upgrade visibility and smooth performance (minimum 30 FPS if measured).
-- [ ] Install / update from Safari, launch from Home Screen offline, complete an order, restart and verify saved progress (without clearing existing website data).
-- **Gate:** Final physical-device regression/installation acceptance. Freeze approved scope; future features require Product Owner prioritisation.
+- [x] Product Owner approved release 1.0 following the final iPad acceptance checklist (2027-01-02). Individual offline installation results and numerical FPS measurements were not supplied; these were not independently verified.
+- [x] Set package version to 1.0.0; preserve gameplay, dependencies, storage format and deployment settings.
+- **Gate:** Release 1.0 accepted. Freeze approved scope; future features require Product Owner prioritisation.
 
 ## Future backlog (not MVP)
 
