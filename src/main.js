@@ -11,6 +11,7 @@ import { createCameraSettings, initialCamera, updateCamera, cameraPose } from '.
 import { createGame } from './game/game.js';
 import { createUI } from './ui/interface.js';
 import { loadProgress, saveProgress } from './persistence/save.js';
+import { initialTestProgress } from './progression/progress.js';
 import { createFeedback } from './audio/feedback.js';
 import { shop, rules } from './config/content.js';
 import './ui/style.css';
@@ -27,7 +28,20 @@ function start() {
   createLighting(scene,world);
   let saveError=false;
   let storage;try{storage=window.localStorage;}catch{storage=null;}
-  const game=createGame(loadProgress(storage),p=>{saveError=!saveProgress(storage,p);});
+  const testMode=new URLSearchParams(window.location.search).get('test')==='1';
+  const testing={
+    active:testMode,
+    switchMode(){
+      const url=new URL(window.location.href);
+      if(testMode)url.searchParams.delete('test');else url.searchParams.set('test','1');
+      window.location.replace(url.href);
+    },
+    reset(){
+      if(!testMode||!saveProgress(storage,initialTestProgress(),true))return false;
+      window.location.reload();return true;
+    }
+  };
+  const game=createGame(loadProgress(storage,testMode),p=>{saveError=!saveProgress(storage,p,testMode);});
   const settings=createCameraSettings(storage),feedback=createFeedback(storage);
   document.addEventListener('pointerdown',()=>feedback.unlock(),{passive:true});
   document.addEventListener('keydown',()=>feedback.unlock());
@@ -37,7 +51,7 @@ function start() {
   function targetPoint(){return game.droppedPizza||(game.phase==='delivery'?game.order.customer:shopPoint);}
   function syncDestination(){world.setDestination(targetPoint());}
   function refresh(){syncDestination();player.setVehicle(game.progress.vehicle);world.setUpgrades(game.progress);if(saveError)ui.toast('Progress could not be saved on this device.');}
-  const ui=createUI(game,refresh,()=>input.reset(),settings,feedback);
+  const ui=createUI(game,refresh,()=>input.reset(),settings,feedback,testing);
   const shopPoint={x:shop.x,z:shop.z+3.1};
   let context={}, time=0, nextAmbient=7;
   function act(){

@@ -139,6 +139,12 @@ Version 1.0 approved by the Product Owner (2027-01-02). Checked items are implem
 - [x] Set package version to 1.1.0; retain gameplay, dependencies, storage format and deployment settings.
 - **Gate:** Release 1.1 accepted. No traffic, map expansion or further gameplay until Product Owner approval.
 
+## 16. Upgrade testing utility (requested)
+
+- [x] Separate test profile, day 20, all upgrade requirements met and purchase funds; purchase through normal shop interface. Visible test HUD, reset and return in Options. Normal save untouched.
+- [ ] Physical iPad check: enter test mode, buy upgrades, reload, reset, return to unchanged normal save.
+- **Gate:** Verify utility before release 1.1.1.
+
 ## Future backlog (not MVP)
 
 World expansion and side missions; character customisation; additional vehicles, ingredients and shop upgrades; progressive operating costs/inventory; optional employee automation. Prioritise from playtesting rather than designing or implementing now.

@@ -5,7 +5,7 @@ const allIngredients=[...doughs,...sauces,...toppings];
 const ingredient=id=>allIngredients.find(i=>i.id===id);
 const meter=(value,max,label)=>'<progress max="'+max+'" value="'+Math.min(value,max)+'" aria-label="'+label+'"></progress>';
 const status=(label,kind='')=>'<span class="status '+kind+'">'+label+'</span>';
-export function createUI(game, onChange, onModal, settings, feedback) {
+export function createUI(game, onChange, onModal, settings, feedback, testing=null) {
   let open=false, mode=null, toastTimer;
   const panel=$('panel');
   const thumbnails=new Map();
@@ -36,6 +36,7 @@ export function createUI(game, onChange, onModal, settings, feedback) {
       '<label class="camera-option"><span>Sound effects<small>Pizza, buttons and rewards</small></span><input type="checkbox" id="soundEnabled"></label>'+
       '<p class="note">Pinch apart or scroll up to zoom in all the way to first person. Pinch together or scroll down to zoom out.</p>'+
       (document.documentElement.dataset.offlineReady==='true'?'<p class="note">✓ Ready for offline play on this device.</p>':'')+
+      (testing?'<section class="challenge"><h3>Upgrade testing</h3><p class="note">'+(testing.active?'Test progress is separate from your normal game. Reset to make all upgrades available for purchase again.':'Open a separate test profile at day 20 with all upgrades available and enough coins to buy them. Your normal saved progress stays unchanged.')+'</p><p class="note">Switching profiles restarts any unfinished order.</p><div class="foot"><button class="secondary" id="switchTest">'+(testing.active?'Return to normal game':'Enter test mode')+'</button>'+(testing.active?'<button class="secondary" id="resetTest">Reset test progress</button>':'')+'</div></section>':'')+
       '<p id="cameraSaveStatus" class="note" role="status"></p><div class="foot"><button id="resume">Resume game</button></div>', 'options');
     for (const name of ['invertHorizontal', 'invertVertical']) {
       const toggle=$(name);
@@ -46,6 +47,12 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     }
     $('soundEnabled').checked=feedback.enabled;
     $('soundEnabled').onchange=()=>feedback.set($('soundEnabled').checked);
+    if(testing){
+      $('switchTest').onclick=()=>testing.switchMode();
+      if(testing.active)$('resetTest').onclick=()=>{
+        if(window.confirm('Reset only test progress?')&&!testing.reset())$('cameraSaveStatus').textContent='Test progress could not be reset.';
+      };
+    }
     $('resume').onclick=close;
   }
   function dailyCard(){
@@ -126,7 +133,7 @@ export function createUI(game, onChange, onModal, settings, feedback) {
   const setText=(id,text)=>{const element=$(id);if(element.textContent!==text)element.textContent=text;};
   function update({ atShop, atCustomer, nearBike, mounted, bearing, atPizza }) {
     const p=game.progress, delivering=game.phase==='delivery', dropped=game.phase==='dropped', eating=game.phase==='dogEating', replacing=game.phase==='replacing';
-    setText('day','Day '+p.day);setText('coins','🪙 '+p.coins);setText('orders',p.dailyOrders+' / '+rules.ordersPerDay+' orders');
+    setText('day',(testing?.active?'TEST · ':'')+'Day '+p.day);setText('coins','🪙 '+p.coins);setText('orders',p.dailyOrders+' / '+rules.ordersPerDay+' orders');
     const ordersProgress=$('ordersProgress'),conditionProgress=$('conditionProgress');
     const orderValue=Math.min(p.dailyOrders,rules.ordersPerDay);
     if(ordersProgress.value!==orderValue)ordersProgress.value=orderValue;

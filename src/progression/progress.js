@@ -1,9 +1,15 @@
-import { rules, upgrades, vehicles } from '../config/content.js';
-import { emptyDailyStats } from './objectives.js';
+import { customers, rules, upgrades, vehicles } from '../config/content.js';
+import { achievements, emptyDailyStats } from './objectives.js';
 const addUnique=(list,value)=>list.includes(value)?list:[...list,value];
 export function initialProgress() {
   return {coins:0,day:1,dailyOrders:0,dailyEarnings:0,totalOrders:0,perfectDeliveries:0,fastDeliveries:0,
     lifetimeEarnings:0,visited:[],completed:[],dailyStats:emptyDailyStats(),dailyClaimed:false,purchased:[],vehicle:'rusty'};
+}
+// A repeatable late-game starting point for the separate testing save.
+export function initialTestProgress() {
+  const coins=upgrades.reduce((sum,u)=>sum+u.price,1000);
+  return {...initialProgress(),day:20,coins,lifetimeEarnings:coins,totalOrders:57,
+    perfectDeliveries:10,fastDeliveries:5,visited:customers.map(c=>c.id),completed:achievements.map(a=>a.id)};
 }
 export function recordDelivery(p,reward,condition,order) {
   const perfect=condition===100?1:0,fast=reward.speed===rules.speedBonus?1:0;

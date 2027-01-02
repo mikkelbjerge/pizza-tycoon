@@ -53,6 +53,10 @@ Target: 4 doughs, 10 toppings, 3 sauces, 5 vehicles, 8 customer destinations wit
 - Customers appear at the delivery destination, greet the player, receive the box and wave goodbye. Birds fly overhead; occasional quiet bird/dog sounds respect the existing mute preference.
 - Save format and all version 1.0 content, progression, existing obstacle penalties and navigation remain unchanged. Reloading an interrupted order restarts it, as before.
 
+## Upgrade test mode
+
+Options → Enter test mode opens a separate save at day 20 with all upgrade requirements met and enough coins to buy every upgrade. Purchase and play normally; Options offers return and test-only reset. Switching restarts unfinished orders; ordinary progress is never overwritten.
+
 ## Deferred features
 
 Additional neighbourhoods, side missions, moving traffic, park activities, a visual morning-to-evening cycle, collectibles, interactive locations, clothing and accessories, deeper business management and optional employee automation.

@@ -27,6 +27,7 @@ it('precaches the full build, removes only old app caches, and serves offline un
   expect(deleted).toEqual(['pizza-tycoon:'+scope+':old']);
   expect(claimed).toBe(true);
   expect(await trigger('fetch',{request:{method:'GET',mode:'navigate',url:scope}})).toEqual({path:'./index.html'});
+  expect(await trigger('fetch',{request:{method:'GET',mode:'navigate',url:scope+'?test=1'}})).toEqual({path:'./index.html'});
   expect(await trigger('fetch',{request:{method:'GET',mode:'cors',url:scope+'assets/shader.js'}})).toEqual({path:'./assets/shader.js'});
 });
 

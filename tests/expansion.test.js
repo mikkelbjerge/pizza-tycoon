@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createGame } from '../src/game/game.js';
-import { initialProgress } from '../src/progression/progress.js';
+import { initialProgress, initialTestProgress } from '../src/progression/progress.js';
 import { loadProgress, saveProgress } from '../src/persistence/save.js';
 import { availableIngredients, availableCustomers, toppings, doughs, sauces, upgrades, vehicles } from '../src/config/content.js';
 import { achievements, collectObjectives, dailyObjective } from '../src/progression/objectives.js';
@@ -139,4 +139,32 @@ it('restores persisted progress at every milestone through day 21 with purchased
   expect(game.progress.totalOrders).toBe(63);
   expect(game.progress.completed).toContain('veteran');
   expect([...game.progress.purchased].sort()).toEqual(upgrades.map(u=>u.id).sort());
+});
+
+it('unlocks every upgrade in a separately persisted, resettable testing profile',()=>{
+  const data=new Map();
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const normal={...initialProgress(),day:4,coins:99,lifetimeEarnings:99};
+  expect(saveProgress(storage,normal)).toBe(true);
+  const original=JSON.stringify([...data]);
+  const test=createGame(loadProgress(storage,true),p=>saveProgress(storage,p,true));
+  expect(test.progress).toEqual(initialTestProgress());
+  expect(JSON.stringify([...data])).toBe(original);
+  expect(test.progress.day).toBe(20);
+  expect(test.progress.purchased).toEqual([]);
+  expect(achievements.every(a=>a.value(test.progress)>=a.target)).toBe(true);
+  for(const u of upgrades){
+    expect(u.available(test.progress)).toBe(true);
+    expect(test.buy(u.id)).toBe(true);
+  }
+  expect(test.progress.coins).toBe(1000);
+  expect(loadProgress(storage,true)).toEqual(test.progress);
+  expect(availableIngredients(toppings,test.progress)).toEqual(toppings);
+  expect(availableCustomers(test.progress)).toEqual(availableCustomers({...initialProgress(),day:20}));
+  expect(loadProgress(storage)).toEqual(normal);
+  expect(saveProgress(storage,initialTestProgress(),true)).toBe(true);
+  expect(loadProgress(storage,true)).toEqual(initialTestProgress());
+  expect(loadProgress(storage)).toEqual(normal);
+  expect(JSON.stringify([...data].filter(([k])=>k==='pizza-tycoon-save-v1'))).toBe(original);
+  expect(loadProgress(null,true)).toEqual(initialTestProgress());
 });

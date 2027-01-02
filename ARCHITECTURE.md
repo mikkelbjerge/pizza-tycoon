@@ -7,7 +7,7 @@
 - **Language/UI:** JavaScript ES modules, HTML, CSS.
 - **Tooling:** npm, Vite, Vitest, Git and GitHub.
 - **Assets:** Original low-poly procedural meshes; glTF/GLB for future imported models. Batch static visual meshes by material; retain separate colliders and dynamic upgrades. Shop uses original reusable, mipmapped WebP materials in `public/textures/shop/`, generated offline by `scripts/shop-textures.mjs`; no runtime authoring dependencies. Interior-only cladding planes and a single checkerboard floor preserve geometry and colliders.
-- **Persistence:** LocalStorage, one local save slot per browser/app storage context.
+- **Persistence:** LocalStorage, one normal local save slot per browser/app storage context, plus an isolated upgrade-testing slot selected by ?test=1. Camera and sound preferences are shared.
 - **Distribution:** GitHub Pages; manifest, Home Screen icons, service worker precaching every production build file (including shader chunks). Versioned cache scoped to the app; activate updates after existing tabs close. Offline play after initial caching over HTTPS or localhost.
 
 Choose and verify dependency versions at project setup; pin via the lockfile. No backend, database, accounts, multiplayer infrastructure, TypeScript, React, dedicated physics engine or complex entity-component system.

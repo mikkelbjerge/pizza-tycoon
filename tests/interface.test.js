@@ -6,7 +6,7 @@ import { initialProgress } from '../src/progression/progress.js';
 
 // Minimal DOM adapter: exercise actual UI event handlers and markup against real
 // gameplay state without adding a browser framework to the small game.
-function setup(progress=initialProgress()){
+function setup(progress=initialProgress(),testing=null){
   const elements=new Map(),nodes=[];
   const make=(attrs={})=>{
     const classes=new Set((attrs.class||'').split(' '));
@@ -34,7 +34,7 @@ function setup(progress=initialProgress()){
   const settings={values:{invertHorizontal:false,invertVertical:false},set:vi.fn(()=>true)};
   const feedback={enabled:true,set:vi.fn(),play:vi.fn()};
   const game=createGame(progress,vi.fn()),onChange=vi.fn(),onModal=vi.fn();
-  const ui=createUI(game,onChange,onModal,settings,feedback);
+  const ui=createUI(game,onChange,onModal,settings,feedback,testing);
   return {game,ui,panel,get:id=>elements.get(id),settings,feedback,onChange,onModal};
 }
 afterEach(()=>{vi.clearAllTimers();vi.useRealTimers();vi.unstubAllGlobals();});
@@ -112,4 +112,26 @@ it('guides dismount and pickup, then opens the same replacement recipe after a d
   expect(get('action').disabled).toBe(false);
   ui.pizzaPanel();expect(panel.innerHTML).toContain('Make a replacement pizza');
   get('backShop').onclick();expect(ui.open).toBe(false);expect(game.order).toBe(order);
+});
+
+it('exposes test mode as an explicit separate profile and labels its HUD',()=>{
+  const testing={active:false,switchMode:vi.fn(),reset:vi.fn(()=>true)};
+  const normal=setup(initialProgress(),testing);
+  normal.ui.optionsPanel();
+  expect(normal.panel.innerHTML).toContain('Your normal saved progress stays unchanged');
+  expect(normal.get('resetTest')).toBeUndefined();
+  normal.get('switchTest').onclick();
+  expect(testing.switchMode).toHaveBeenCalledOnce();
+  testing.active=true;
+  const test=setup(initialProgress(),testing);
+  test.ui.optionsPanel();
+  expect(test.panel.innerHTML).toContain('Return to normal game');
+  vi.stubGlobal('window',{confirm:vi.fn(()=>false)});
+  test.get('resetTest').onclick();
+  expect(testing.reset).not.toHaveBeenCalled();
+  window.confirm.mockReturnValue(true);
+  test.get('resetTest').onclick();
+  expect(testing.reset).toHaveBeenCalledOnce();
+  test.ui.update({atShop:true,atCustomer:false,nearBike:true,mounted:false,bearing:0});
+  expect(test.get('day').textContent).toBe('TEST · Day 1');
 });
