@@ -67,7 +67,7 @@ export function createPlayer(world) {
   }
   sync();
   return {
-    get position(){return body.position;},get mounted(){return mounted;},get bikePosition(){return bike.root.position;},
+    get position(){return body.position;},get mounted(){return mounted;},stop(){speed=0;},get bikePosition(){return bike.root.position;},
     toggleMount() {
       if(!mounted && distance(body.position,bike.root.position)>2.5)return false;
       if(!mounted){body.position.x=bike.root.position.x;body.position.z=bike.root.position.z;heading=bike.root.rotation.y;}

@@ -51,7 +51,7 @@ export const vehicles = {
   scooter: { name: 'Motor scooter', maxSpeed: 13, acceleration: 8, braking: 12, turnSpeed: 4.2, color: '#e2674f', type: 'scooter' },
   car: { name: 'Delivery car', maxSpeed: 16, acceleration: 9, braking: 13, turnSpeed: 3.6, color: '#efb942', type: 'car' }
 };
-export const rules = { ordersPerDay: 3, baseReward: 20, speedBonus: 10, conditionBonus: 10, fastSeconds: 30, collisionDamage: 15 };
+export const rules = { ordersPerDay: 3, baseReward: 20, speedBonus: 10, conditionBonus: 10, fastSeconds: 30, collisionDamage: 15, pedestrianDamage: 30, pickupRadius: 2.2, npcImmunity: 2.0 };
 const upgrade = (id,name,icon,price,description,requirement,available,category,bonus=0) =>
   ({id,name,icon,price,description,requirement,available,category,bonus});
 export const upgrades = [

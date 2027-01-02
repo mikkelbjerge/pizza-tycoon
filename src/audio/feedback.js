@@ -18,7 +18,11 @@ export function createFeedback(storage) {
       bake:[420,780,.23,.09,'triangle'],
       reward:[1350,880,.19,.12,'sine'],
       bump:[125,55,.13,.12,'triangle'],
-      upgrade:[680,1200,.25,.10,'triangle']
+      upgrade:[680,1200,.25,.10,'triangle'],
+      pickup:[480,740,.18,.07,'sine'],
+      dog:[260,110,.18,.065,'triangle'],
+      distantDog:[240,130,.12,.018,'triangle'],
+      bird:[1600,2300,.10,.018,'sine']
     };
     const [start,end,length,volume,type]=profiles[kind]||profiles.tap;
     const now=context.currentTime,osc=context.createOscillator(),gain=context.createGain();

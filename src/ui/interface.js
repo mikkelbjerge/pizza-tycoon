@@ -102,9 +102,10 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     $('backShop').onclick=shopPanel;
   }
   function pizzaPanel(){
+    const replacing=game.phase==='replacing';
     const order=game.order, selection={dough:null,sauce:null,toppings:[]};
     const options=(label,items,field)=>'<div class="choice-group"><h3>'+label+'</h3><div class="ingredients">'+items.map(i=>'<button class="ingredient" data-field="'+field+'" data-id="'+i.id+'" aria-pressed="false">'+icon(i.id)+i.label+'</button>').join('')+'</div></div>';
-    show('Make a pizza','<div class="order-card recipe"><h3>Order for '+order.customer.name+'</h3><div class="ingredients">'+[order.dough,order.sauce,...order.toppings].map(id=>'<span class="request">'+iconLabel(id)+'</span>').join('')+'</div></div>'+
+    show(replacing?'Make a replacement pizza':'Make a pizza','<div class="order-card recipe"><h3>Order for '+order.customer.name+'</h3><div class="ingredients">'+[order.dough,order.sauce,...order.toppings].map(id=>'<span class="request">'+iconLabel(id)+'</span>').join('')+'</div></div>'+
       '<div class="pizza-layout"><canvas id="pizzaPreview" class="pizza-preview" width="640" height="640" role="img" aria-label="Pizza preview"></canvas><div>'+options('Dough',availableIngredients(doughs,game.progress),'dough')+options('Sauce',availableIngredients(sauces,game.progress),'sauce')+options('Toppings',availableIngredients(toppings,game.progress),'toppings')+'</div></div><div class="foot pizza-footer"><p id="pizzaFeedback" role="status" class="note">Match the customer’s order.</p><div class="footer-buttons"><button class="secondary" id="backShop">Back</button><button id="bake">Bake pizza 🍕</button></div></div>','pizza');
     function refresh(){
       panel.querySelectorAll('[data-field]').forEach(b=>{const value=selection[b.dataset.field];const active=Array.isArray(value)?value.includes(b.dataset.id):value===b.dataset.id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
@@ -115,7 +116,7 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     }
     panel.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const {field,id}=b.dataset;if(field==='toppings')selection.toppings=selection.toppings.includes(id)?selection.toppings.filter(t=>t!==id):[...selection.toppings,id];else selection[field]=selection[field]===id?null:id; refresh();});
     refresh();
-    $('backShop').onclick=game.progress.day>=4?orderBoard:shopPanel;
+    $('backShop').onclick=replacing?close:game.progress.day>=4?orderBoard:shopPanel;
     $('bake').onclick=()=>{if(game.bake(selection)){feedback.play('bake');onChange();close();toast('Pizza ready! Deliver it to '+order.customer.name+'.');}else {$('pizzaFeedback').textContent='Not quite! Check the recipe and try again.';$('pizzaFeedback').classList.add('error');}};
   }
   function deliveryResult(result){
@@ -123,24 +124,24 @@ export function createUI(game, onChange, onModal, settings, feedback) {
     $('continue').onclick=close;
   }
   const setText=(id,text)=>{const element=$(id);if(element.textContent!==text)element.textContent=text;};
-  function update({ atShop, atCustomer, nearBike, mounted, bearing }) {
-    const p=game.progress, delivering=game.phase==='delivery';
+  function update({ atShop, atCustomer, nearBike, mounted, bearing, atPizza }) {
+    const p=game.progress, delivering=game.phase==='delivery', dropped=game.phase==='dropped', eating=game.phase==='dogEating', replacing=game.phase==='replacing';
     setText('day','Day '+p.day);setText('coins','🪙 '+p.coins);setText('orders',p.dailyOrders+' / '+rules.ordersPerDay+' orders');
     const ordersProgress=$('ordersProgress'),conditionProgress=$('conditionProgress');
     const orderValue=Math.min(p.dailyOrders,rules.ordersPerDay);
     if(ordersProgress.value!==orderValue)ordersProgress.value=orderValue;
     if(conditionProgress.value!==game.condition){conditionProgress.value=game.condition;conditionProgress.dataset.quality=game.condition>=75?'good':game.condition>=40?'fair':'poor';}
-    setText('missionIcon',delivering?'📦':'🍕');
-    setText('missionTitle',delivering?'Deliver to '+game.order.customer.name:'Return to your shop');
-    $('mission').classList.toggle('at-target',delivering?atCustomer:atShop&&!mounted);
-    setText('missionDetail',delivering?(atCustomer?'Tap Deliver pizza':mounted?'Follow the arrow':'Ride your bike or walk'):(atShop?'Tap Open shop':'Follow the arrow to the counter'));
+    setText('missionIcon',eating?'🐶':delivering||dropped?'📦':'🍕');
+    setText('missionTitle',eating?'Oh no! The dog found your pizza':dropped?'Pick up your pizza':replacing?'Make a replacement pizza':delivering?'Deliver to '+game.order.customer.name:'Return to your shop');
+    $('mission').classList.toggle('at-target',delivering?atCustomer:dropped?atPizza&&!mounted:!eating&&atShop&&!mounted);
+    setText('missionDetail',eating?'Wait a moment…':dropped?(mounted?'Get off your vehicle first':atPizza?'Tap Pick up pizza':'Follow the arrow to your pizza'):replacing?(atShop?'Tap Make replacement':'Return to the shop — no extra cost'):delivering?(atCustomer?'Tap Deliver pizza':mounted?'Follow the arrow':'Ride your bike or walk'):(atShop?'Tap Open shop':'Follow the arrow to the counter'));
     $('arrow').style.transform='rotate('+bearing+'rad)';
-    $('deliveryStats').hidden=!delivering;
-    if(delivering){setText('timer',Math.floor(game.seconds)+'s');setText('condition',game.condition+'%');}
+    $('deliveryStats').hidden=!(delivering||dropped);
+    if(delivering||dropped){setText('timer',Math.floor(game.seconds)+'s');setText('condition',game.condition+'%');}
     $('mount').hidden=!mounted&&!nearBike;setText('mount',mounted?'Get off':('Ride '+vehicles[p.vehicle].name));
     $('run').hidden=mounted;
-    setText('action',delivering?(atCustomer?'Deliver pizza':'Find customer'):(atShop?'Open shop':'Go to shop'));
-    $('action').disabled=delivering?!atCustomer:!atShop||mounted;
+    setText('action',eating?'Dog found pizza':dropped?'Pick up pizza':replacing?(atShop?'Make replacement':'Go to shop'):delivering?(atCustomer?'Deliver pizza':'Find customer'):(atShop?'Open shop':'Go to shop'));
+    $('action').disabled=eating|| (dropped?!atPizza||mounted:delivering?!atCustomer:!atShop||mounted);
   }
-  return {get open(){return open;},get mode(){return mode;},shopPanel,optionsPanel,deliveryResult,update,toast,close};
+  return {get open(){return open;},get mode(){return mode;},shopPanel,pizzaPanel,optionsPanel,deliveryResult,update,toast,close};
 }

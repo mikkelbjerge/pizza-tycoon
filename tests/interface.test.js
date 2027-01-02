@@ -95,3 +95,21 @@ it('retains independently adjustable camera and sound options',()=>{
   expect(feedback.set).toHaveBeenCalledWith(false);
   get('resume').onclick();expect(ui.open).toBe(false);expect(onModal).toHaveBeenLastCalledWith(false);
 });
+
+it('guides dismount and pickup, then opens the same replacement recipe after a dog eats the pizza',()=>{
+  vi.useFakeTimers();
+  const {game,ui,panel,get}=setup();
+  const order=game.order,point={x:1,z:2};
+  game.bake(order);game.dropPizza(point);
+  const ctx={atShop:false,atCustomer:true,nearBike:true,mounted:true,bearing:0,atPizza:true};
+  ui.update(ctx);expect(get('action').textContent).toBe('Pick up pizza');expect(get('action').disabled).toBe(true);
+  ui.update({...ctx,mounted:false});expect(get('action').disabled).toBe(false);
+  game.pickupPizza(point,false);game.dropPizza(point,true);
+  ui.update(ctx);expect(get('action').disabled).toBe(true);
+  game.pizzaEaten();
+  ui.update({...ctx,atShop:true,mounted:false});
+  expect(get('action').textContent).toBe('Make replacement');
+  expect(get('action').disabled).toBe(false);
+  ui.pizzaPanel();expect(panel.innerHTML).toContain('Make a replacement pizza');
+  get('backShop').onclick();expect(ui.open).toBe(false);expect(game.order).toBe(order);
+});

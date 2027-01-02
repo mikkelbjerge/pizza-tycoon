@@ -2,6 +2,8 @@
 
 A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. Version 1.0.0 was approved by the Product Owner on 2027-01-02 and is the stable baseline, including the approved visual and interface polish, animations, sound effects and offline installation.
 
+The version 1.1 release candidate adds sidewalk pedestrians, dogs, birds and customer reactions while preserving 1.0 saved progress.
+
 ## Run locally
 
 Requires Node.js 24 and npm.
@@ -23,6 +25,7 @@ Production build: `npm run build`, then `npm run preview`.
 - Open Options to invert horizontal or vertical camera rotation independently. Camera settings and sound preference are saved on this device. Pinch apart / scroll up to zoom into first person; pinch together / scroll down to zoom back out.
 - Open the shop, match the recipe, bake, walk to your bicycle and tap Ride.
 - Follow the destination arrow. At the yellow delivery marker, tap Deliver pizza. Return to the shop and get off the bike.
+- Avoid residents: a pedestrian collision drops your pizza, damages it and removes the speed bonus. Get off your vehicle and pick it up. A dog walker collision lets the dog eat it; return to the shop to bake the same order for free.
 - Complete three deliveries to close the day. Upgrade with coins. Unlock additional ingredients, customer destinations and equipment by advancing days and earning achievements. On day 20 celebrate your business and continue playing indefinitely.
 - From day 3, optional daily challenges offer bonus coins. From day 4, choose one of three orders. Achievements unlock premium upgrades or one-time coin rewards.
 - Progress saves locally after deliveries, purchases and day transitions. Interrupted deliveries restart.

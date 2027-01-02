@@ -45,9 +45,17 @@ Target: 4 doughs, 10 toppings, 3 sauces, 5 vehicles, 8 customer destinations wit
 - Initial content: sports bicycle day 2, electric bicycle day 4, scooter day 8, premium delivery car after 30 deliveries. Premium sourdough after 15 correct completed orders, olives after 10 perfect deliveries; golden sign after 3 perfect deliveries. Specific costs and thresholds remain configurable.
 - Preserve existing saved progress; new achievement statistics unavailable in old saves begin tracking from migration.
 
+## Version 1.1 — A Living Neighbourhood (approved)
+
+- Six pedestrians and two dog walkers patrol the existing sidewalks. Walking, surprised reactions, animated dogs and leashes; no vehicle traffic or map expansion.
+- Player contact stops movement. Carrying a pizza: drop it at a nearby reachable position, reduce condition by 30 percentage points (floor zero) and forfeit the speed bonus. Follow the pickup marker, dismount if riding, and pick up the box. Brief global immunity and separation from the same resident prevent repeat penalties.
+- If the resident has a dog (including contact with its dog), the dog approaches, opens/eats the pizza and displays “DOG ATE THE PIZZA!”. Return to the shop and remake the same order for free. A new pizza restores condition; the lost speed bonus persists. No deducted coins, delivery count or achievement reward for a lost pizza. On-foot and vehicle deliveries are treated equally; contact without pizza only stops movement.
+- Customers appear at the delivery destination, greet the player, receive the box and wave goodbye. Birds fly overhead; occasional quiet bird/dog sounds respect the existing mute preference.
+- Save format and all version 1.0 content, progression, existing obstacle penalties and navigation remain unchanged. Reloading an interrupted order restarts it, as before.
+
 ## Deferred features
 
-Additional neighbourhoods, side missions, collectibles, interactive locations, clothing and accessories, content beyond the approved expansion, deeper business management and optional employee automation.
+Additional neighbourhoods, side missions, moving traffic, park activities, a visual morning-to-evening cycle, collectibles, interactive locations, clothing and accessories, deeper business management and optional employee automation.
 
 Multiplayer is explicitly out of scope, not a planned extension.
 

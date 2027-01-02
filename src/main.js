@@ -2,6 +2,7 @@ import { Engine } from '@babylonjs/core/Engines/engine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import { createLivingNeighbourhood } from './world/living-neighbourhood.js';
 import { createLighting } from './world/lighting.js';
 import { createWorld } from './world/world.js';
 import { createPlayer, distance } from './player/player.js';
@@ -11,7 +12,7 @@ import { createGame } from './game/game.js';
 import { createUI } from './ui/interface.js';
 import { loadProgress, saveProgress } from './persistence/save.js';
 import { createFeedback } from './audio/feedback.js';
-import { shop } from './config/content.js';
+import { shop, rules } from './config/content.js';
 import './ui/style.css';
 
 const $=id=>document.getElementById(id);
@@ -22,7 +23,7 @@ function start() {
   engine.setHardwareScalingLevel(Math.max(1,window.devicePixelRatio/1.5));
   const scene=new Scene(engine); scene.collisionsEnabled=true;
   const camera=new FreeCamera('view',new Vector3(0,7,0),scene);camera.minZ=.2;camera.maxZ=180;camera.fov=1.05;camera.inputs.clear();
-  const world=createWorld(scene),player=createPlayer(world);
+  const world=createWorld(scene),player=createPlayer(world),life=createLivingNeighbourhood(world);
   createLighting(scene,world);
   let saveError=false;
   let storage;try{storage=window.localStorage;}catch{storage=null;}
@@ -33,28 +34,50 @@ function start() {
   document.addEventListener('click',event=>{if(event.target.closest('button:not(:disabled)'))feedback.play('tap');},true);
   const input=createInput(canvas,$('joystick'),$('knob'),$('run'),()=>settings.values);
   let view=initialCamera();
-  function refresh(){world.setDestination(game.phase==='delivery'?game.order.customer:shopPoint);player.setVehicle(game.progress.vehicle);world.setUpgrades(game.progress);if(saveError)ui.toast('Progress could not be saved on this device.');}
+  function targetPoint(){return game.droppedPizza||(game.phase==='delivery'?game.order.customer:shopPoint);}
+  function syncDestination(){world.setDestination(targetPoint());}
+  function refresh(){syncDestination();player.setVehicle(game.progress.vehicle);world.setUpgrades(game.progress);if(saveError)ui.toast('Progress could not be saved on this device.');}
   const ui=createUI(game,refresh,()=>input.reset(),settings,feedback);
   const shopPoint={x:shop.x,z:shop.z+3.1};
-  let context={}, time=0;
+  let context={}, time=0, nextAmbient=7;
   function act(){
     if(ui.open)return;
-    if(game.phase==='delivery' && context.atCustomer){const result=game.deliver();if(result){feedback.play('reward');refresh();ui.deliveryResult(result);}}
+    if(game.phase==='delivery' && context.atCustomer){const result=game.deliver();if(result){life.thankCustomer();feedback.play('reward');refresh();ui.deliveryResult(result);}}
+    else if(game.phase==='dropped'&&game.pickupPizza(player.position,player.mounted)){syncDestination();feedback.play('pickup');ui.toast('Pizza picked up! Keep delivering.');}
+    else if(game.phase==='replacing'&&context.atShop&&!player.mounted)ui.pizzaPanel();
     else if(game.phase==='ready' && context.atShop && !player.mounted)ui.shopPanel();
   }
   $('options').onclick=()=>{if(!ui.open)ui.optionsPanel();};
   $('action').onclick=act;$('mount').onclick=()=>{if(!ui.open)player.toggleMount();};
   function frame(dt) {
     const controls=input.sample(dt);
+    if(life.update(dt,player.position,game.order?.customer,game.phase,game.droppedPizza)&&game.pizzaEaten()){
+      syncDestination();feedback.play('dog');ui.toast('DOG ATE THE PIZZA!');
+    }
     if(!ui.open){
       view=updateCamera(view,controls);
+      const before=player.position.clone();
       player.update(dt,controls,view.yaw,game.progress.vehicle,()=>{game.collision();feedback.play('bump');if(game.phase==='delivery')ui.toast('Bump! Pizza condition dropped.');});
+      const contact=life.contact(before,player.position,player.mounted,game.progress.vehicle);
+      if(contact){
+        player.stop();input.reset();feedback.play('bump');
+        if(game.dropPizza(before,!!contact.pet)){
+          syncDestination();
+          if(contact.pet){life.dogEncounter(contact,game.droppedPizza);feedback.play('dog');ui.toast('Oh no! The dog found your pizza!');}
+          else ui.toast('Pizza dropped! Pick it up. Speed bonus lost.');
+        }
+      }
       game.tick(dt);
+      if(time>=nextAmbient){
+        nextAmbient=time+12+Math.sin(time)*3;
+        const dogNearby=life.residents.some(r=>r.pet&&distance(r.p,player.position)<11);
+        feedback.play(dogNearby?'distantDog':'bird');
+      }
     }
     time+=dt;world.animate(time);
-    const p=player.position, target=game.phase==='delivery'?game.order.customer:shopPoint;
+    const p=player.position, target=targetPoint();
     const bearing=Math.atan2(target.x-p.x,target.z-p.z)-view.yaw;
-    context={atShop:distance(p,shopPoint)<3.1,atCustomer:!!game.order&&distance(p,game.order.customer)<2.2,nearBike:distance(p,player.bikePosition)<2.5,mounted:player.mounted,bearing};
+    context={atPizza:!!game.droppedPizza&&distance(p,game.droppedPizza)<=rules.pickupRadius,atShop:distance(p,shopPoint)<3.1,atCustomer:!!game.order&&distance(p,game.order.customer)<2.2,nearBike:distance(p,player.bikePosition)<2.5,mounted:player.mounted,bearing};
     if(controls.interact){if(!ui.open && game.phase==='ready'&&!context.atShop && context.nearBike)player.toggleMount();else act();}
     ui.update(context);
     if(ui.open && context.atShop && (ui.mode==='shop' || ui.mode==='pizza')) {
