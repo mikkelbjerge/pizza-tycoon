@@ -80,7 +80,8 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 ## Post-release joystick fix
 
 - [x] Release movement when a drag approaches or leaves the screen edge, or when pointer/touch capture is interrupted. Preserve simultaneous camera touches and desktop inputs. Regression tests and production build pass.
-- [ ] Verify on physical iPhone: drag off each screen edge and re-engage joystick; check simultaneous camera movement. Check iPad controls for regression.
+- [x] iPhone joystick fix verified by Product Owner (2027-01-02).
+- [ ] iPad controls regression check not explicitly confirmed.
 
 ## Future backlog (not MVP)
 
