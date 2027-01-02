@@ -44,3 +44,11 @@ it('ships the complete local shop texture set within a small download budget',()
   }
   expect(bytes).toBeLessThan(180*1024);
 });
+
+
+it('ships the neighbourhood texture set in the local offline assets budget',()=>{
+  const dir=new URL('../public/textures/neighbourhood/',import.meta.url),names=readdirSync(dir).sort();
+  expect(names).toEqual(['asphalt.webp','glass.webp','grass.webp','pavers.webp','shingles.webp','siding.webp']);
+  const bytes=names.reduce((sum,name)=>{const file=readFileSync(new URL(name,dir));expect(file.subarray(8,12).toString()).toBe('WEBP');return sum+file.length;},0);
+  expect(bytes).toBeLessThan(100*1024);
+});

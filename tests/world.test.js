@@ -113,7 +113,7 @@ it('faces every physical door toward the nearest sidewalk and connects the entra
     }
     return centres;
   }
-  const doors=boxCentres('#655347'),paths=boxCentres('#c7c6bb');
+  const doors=boxCentres('#655347'),paths=boxCentres('neighbourhood:pavers:#ffffff');
   expect(doors.length).toBe(customers.length);
   for(const c of customers){
     const {dx,dz,distance:frontDistance}=c.front;
@@ -224,5 +224,27 @@ it('keeps pizza wallpaper on inward-facing wall planes, brick outside and a cont
     expect(floor[0].material.diffuseTexture.name).toBe('shop:checker');
     expect(floor[0].isEnabled()).toBe(true);
   }
+  scene.dispose();engine.dispose();
+});
+
+
+it('retains the original neighbourhood collision footprint and uses distinct textured house colours',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine),world=createWorld(scene);
+  const solids=scene.meshes.filter(m=>m.checkCollisions);
+  expect(solids.filter(m=>m.name==='boundary')).toHaveLength(4);
+  expect(solids.filter(m=>m.name==='trunk')).toHaveLength(12);
+  expect(solids.filter(m=>m.name==='house')).toHaveLength(8);
+  expect(solids).toHaveLength(29);
+  const tints=new Set();
+  for(const customer of customers){
+    const house=solids.find(m=>m.name==='house'&&m.position.x===customer.houseX&&m.position.z===customer.houseZ);
+    expect(house.material.diffuseTexture.name).toBe('neighbourhood:siding');
+    expect(house.getBoundingInfo().boundingBox.extendSize.asArray()).toEqual([3.5,1.65,3]);
+    tints.add(house.material.diffuseColor.toHexString());
+  }
+  expect(tints.size).toBe(8);
+  expect(scene.textures.filter(t=>t.name.startsWith('neighbourhood:')).map(t=>t.name).sort()).toEqual(['neighbourhood:asphalt','neighbourhood:glass','neighbourhood:grass','neighbourhood:pavers','neighbourhood:shingles','neighbourhood:siding']);
+  // Crossings are decorative: no new solid objects or changes to delivery markers.
+  for(const c of customers){world.setDestination(c);expect(world.marker.position.asArray()).toEqual([c.x,0,c.z]);}
   scene.dispose();engine.dispose();
 });

@@ -87,8 +87,16 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 
 - [x] Implement the cozy Italian pizzeria concept: illustrated pizza wallpaper inside only; red brick outside; consistent continuous 10×8 terracotta/ivory checkerboard; textured wood, tile, fabric, stone and metal; refined food trays, sign and menu; warm emissive details.
 - [x] Preserve existing layout, collision footprint, controls, save format and all five individual visual upgrades. Reusable compact original textures are cached offline. Tests and build pass.
-- [ ] Physical iPad acceptance: appearance from inside/outside, floor continuity, all upgrades and performance. Render verified via approximate software geometry preview; real device rendering not yet verified.
-- **Gate:** Product Owner approval before further visual work outside the pizza shop; no gameplay expansion.
+- [x] Detailed pizza shop visuals approved by Product Owner (2027-01-02); additional physical performance measurements not supplied.
+- **Gate:** Approved; neighbourhood polish authorised. No gameplay expansion.
+
+## 10. Neighbourhood visual polish (approved 2027-01-02)
+
+- [x] Texture the existing eight colour-coded houses with siding, roof shingles, gables, shutters and windows on every side; enrich gardens and trees.
+- [x] Improve existing roads, sidewalks and paths with asphalt, pavers, kerbs and painted crossings. Preserve world bounds, routes and every original collider; no gameplay changes.
+- [x] Six compact offline textures, existing static mesh batching, automated geometry/texture checks and build passed. Approximate software previews assessed.
+- [ ] Physical iPad appearance, navigation and performance acceptance.
+- **Next:** Lighting, then characters/vehicles, then interface polish; obtain approval at each checkpoint. No gameplay expansion.
 
 ## Future backlog (not MVP)
 

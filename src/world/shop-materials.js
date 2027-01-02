@@ -5,14 +5,14 @@ import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
 
 // All repeat counts are baked into geometry UVs, so differently sized meshes can
 // share and batch the same material. The small, mipmapped textures load locally.
-export function createShopMaterials(scene) {
+export function createSurfaceMaterials(scene,area) {
   const textures=new Map(),materials=new Map();
   function surface(id,tint='#ffffff',shine=0) {
-    const name=`shop:${id}:${tint}`;
+    const name=`${area}:${id}:${tint}`;
     if(materials.has(name))return materials.get(name);
     if(!textures.has(id)){
-      const texture=new Texture(`${import.meta.env.BASE_URL}textures/shop/${id}.webp`,scene);
-      texture.name=`shop:${id}`;
+      const texture=new Texture(`${import.meta.env.BASE_URL}textures/${area}/${id}.webp`,scene);
+      texture.name=`${area}:${id}`;
       texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;
       texture.anisotropicFilteringLevel=4;
       textures.set(id,texture);
@@ -45,3 +45,5 @@ export function createShopMaterials(scene) {
   }
   return {surface,paint};
 }
+
+export const createShopMaterials=scene=>createSurfaceMaterials(scene,'shop');

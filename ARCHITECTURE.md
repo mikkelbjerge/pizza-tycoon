@@ -58,7 +58,7 @@ pizza-tycoon/
 ## Quality constraints
 
 - Target 60 FPS; minimum acceptable 30 FPS on the target iPad during normal gameplay.
-- Use low-poly reusable geometry, simple lighting, limited shadows, compact repeating textures and simplified collision shapes. Keep shop texture downloads below 180 KiB; retain existing mesh budgets.
+- Use low-poly reusable geometry, simple lighting, limited shadows, compact repeating textures and simplified collision shapes. Keep shop texture downloads below 180 KiB and neighbourhood textures below 100 KiB; retain existing mesh budgets. Original neighbourhood textures are generated offline by `scripts/neighbourhood-textures.mjs` and share the shop's surface material helper.
 - Touch-first controls, landscape layout, readable HUD and no page scrolling during gameplay.
 - No tracking or external analytics. Cache required assets locally for offline release.
 - Unit-test game rules and state transitions with Vitest; manually test touch, camera, collisions, gameplay and performance on the physical iPad.
