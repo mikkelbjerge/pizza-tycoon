@@ -2,9 +2,7 @@ import { Engine } from '@babylonjs/core/Engines/engine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
-import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
-import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
-import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
+import { createLighting } from './world/lighting.js';
 import { createWorld } from './world/world.js';
 import { createPlayer, distance } from './player/player.js';
 import { createInput } from './player/input.js';
@@ -22,11 +20,10 @@ function start() {
   const engine=new Engine(canvas,true,{preserveDrawingBuffer:false,stencil:false, disableWebGL2Support:false});
   if(engine.webGLVersion<2)throw new Error('WebGL 2 is required.');
   engine.setHardwareScalingLevel(Math.max(1,window.devicePixelRatio/1.5));
-  const scene=new Scene(engine); scene.clearColor=new Color4(.64,.82,.91,1); scene.collisionsEnabled=true;
+  const scene=new Scene(engine); scene.collisionsEnabled=true;
   const camera=new FreeCamera('view',new Vector3(0,7,0),scene);camera.minZ=.2;camera.maxZ=180;camera.fov=1.05;camera.inputs.clear();
-  const sky=new HemisphericLight('sky',new Vector3(0,1,0),scene);sky.intensity=.93;sky.groundColor=Color3.FromHexString('#8f9d99');
-  const sun=new DirectionalLight('sun',new Vector3(-1,-2,1),scene);sun.intensity=.48;
   const world=createWorld(scene),player=createPlayer(world);
+  createLighting(scene,world);
   let saveError=false;
   let storage;try{storage=window.localStorage;}catch{storage=null;}
   const game=createGame(loadProgress(storage),p=>{saveError=!saveProgress(storage,p);});

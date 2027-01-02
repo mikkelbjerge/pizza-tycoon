@@ -95,8 +95,15 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Texture the existing eight colour-coded houses with siding, roof shingles, gables, shutters and windows on every side; enrich gardens and trees.
 - [x] Improve existing roads, sidewalks and paths with asphalt, pavers, kerbs and painted crossings. Preserve world bounds, routes and every original collider; no gameplay changes.
 - [x] Six compact offline textures, existing static mesh batching, automated geometry/texture checks and build passed. Approximate software previews assessed.
-- [ ] Physical iPad appearance, navigation and performance acceptance.
-- **Next:** Lighting, then characters/vehicles, then interface polish; obtain approval at each checkpoint. No gameplay expansion.
+- [x] Neighbourhood visuals approved by Product Owner (2027-01-02); additional physical performance measurements not supplied.
+- **Gate:** Lighting authorised. No gameplay expansion.
+
+## 11. Lighting and shadows (approved 2027-01-02)
+
+- [x] Warm daylight, cool sky fill and subtle distance haze. One filtered 1024px directional shadow map; selected buildings, trees, shop furniture, active character and vehicle cast shadows. Ground receives them; destination marker retains visibility.
+- [x] Keep day progression, geometry, controls and saved progress unchanged. Automated shadow configuration, render-path, mesh/collider and gameplay checks plus production build pass.
+- [ ] Physical iPad acceptance: shadow appearance and minimum 30 FPS during deliveries, walking, and zoom; real GPU rendering/performance not verified in development environment.
+- **Next:** Character and vehicle visuals, then interface polish, with approval at each checkpoint.
 
 ## Future backlog (not MVP)
 

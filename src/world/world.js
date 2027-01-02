@@ -44,19 +44,27 @@ export function createWorld(scene) {
   const shop=createShop({scene,box,cylinder,ball,material});
   // Batch non-interactive static decoration by material to limit iPad draw calls.
   const movable=new Set(shop.dynamic);
+  // Collect a small caster list before batching, so opaque ground and road
+  // meshes do not enter the shadow pass. Keep the original material batches.
+  const casterName=/^(house|roof slope|roof gable|chimney|trunk|tree crown|tree leaves|shop back|shop left|shop right|front pilaster|fascia|striped front canopy|pizza sign|rear cornice|counter|oven|table umbrella|brick oven arch)(?:_merged)?$/;
+  const shadowCasters=new Set();
   const batches=new Map();
   for(const m of scene.meshes){
-    if(m.parent||m.checkCollisions||movable.has(m))continue;
+    if(m.parent||m.checkCollisions||movable.has(m)){if(casterName.test(m.name))shadowCasters.add(m);continue;}
     const batch=batches.get(m.material)||[];batch.push(m);batches.set(m.material,batch);
   }
-  for(const batch of batches.values())if(batch.length>1)Mesh.MergeMeshes(batch,true,true);
+  for(const batch of batches.values()){
+    const casts=batch.some(m=>casterName.test(m.name));
+    const mesh=batch.length>1?Mesh.MergeMeshes(batch,true,true):batch[0];
+    if(casts&&mesh)shadowCasters.add(mesh);
+  }
   const marker = new TransformNode('destination',scene);
   const ring = CreateTorus('delivery circle',{diameter:2.5,thickness:.15,tessellation:24},scene);
   ring.material = material('#ffdf68'); ring.parent=marker; ring.position.y=.13;
   const beacon = cylinder('destination pin',0,2.6,0,.7,1.2,'#ffb62e',marker,0);
   beacon.rotation.z=Math.PI;
   marker.setEnabled(false);
-  return { box, ball, cylinder, material, scene, marker,
+  return { box, ball, cylinder, material, scene, marker, shadowCasters,
     setDestination(customer) { marker.setEnabled(!!customer); if (customer) marker.position.set(customer.x,0,customer.z); },
     animate(time){beacon.position.y=2.6+Math.sin(time*3)*.22;ring.scaling.setAll(1+Math.sin(time*3)*.06);},
     setUpgrades:shop.setUpgrades
