@@ -30,7 +30,7 @@ Original, playful, blocky low-poly 3D art inspired by the general aesthetic of R
 | Delivery | Rusty bicycle, one upgraded bicycle, destination indicator, collision detection, speed and condition rewards |
 | Progression | Coin balance, three orders required per day, day counter, one milestone-based upgrade, one achievement-based premium upgrade, local saved progress |
 
-Prototype geometry is replaced in the release candidate with original blocky low-poly models, character/wheel animation, an animated destination marker, and optional short sound effects. Gameplay rules remain unchanged.
+Prototype geometry was replaced in version 1.0 with original blocky low-poly models, character/wheel animation, an animated destination marker, and optional short sound effects. Gameplay rules remain unchanged.
 
 ## Approved expansion — after core gameplay playtest
 
@@ -45,7 +45,7 @@ Target: 4 doughs, 10 toppings, 3 sauces, 5 vehicles, 8 customer destinations wit
 - Initial content: sports bicycle day 2, electric bicycle day 4, scooter day 8, premium delivery car after 30 deliveries. Premium sourdough after 15 correct completed orders, olives after 10 perfect deliveries; golden sign after 3 perfect deliveries. Specific costs and thresholds remain configurable.
 - Preserve existing saved progress; new achievement statistics unavailable in old saves begin tracking from migration.
 
-## Version 1.1 — A Living Neighbourhood (approved)
+## Version 1.1 — A Living Neighbourhood (released)
 
 - Six pedestrians and two dog walkers patrol the existing sidewalks. Walking, surprised reactions, animated dogs and leashes; no vehicle traffic or map expansion.
 - Player contact stops movement. Carrying a pizza: drop it at a nearby reachable position, reduce condition by 30 percentage points (floor zero) and forfeit the speed bonus. Follow the pickup marker, dismount if riding, and pick up the box. Brief global immunity and separation from the same resident prevent repeat penalties.

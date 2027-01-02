@@ -128,15 +128,16 @@ Version 1.0 approved by the Product Owner (2027-01-02). Checked items are implem
 - [x] Set package version to 1.0.0; preserve gameplay, dependencies, storage format and deployment settings.
 - **Gate:** Release 1.0 accepted. Freeze approved scope; future features require Product Owner prioritisation.
 
-## 15. Version 1.1 — A Living Neighbourhood (approved)
+## 15. Version 1.1 — A Living Neighbourhood (release approved)
 
 - [x] Add six pedestrians and two dog walkers on predefined sidewalk loops, friendly blocky models, animated limbs/dogs/leashes and surprised reactions.
 - [x] Swept encounters stop player movement; pedestrian drops pizza and reduces condition by 30 points and speed bonus to zero. Ground carton, destination/pickup marker, dismount and nearby pickup. Global 2-second immunity plus same-resident separation; no damage without pizza.
 - [x] Dog approaches and eats dropped pizza with open-box animation and “DOG ATE THE PIZZA!” notice; return to shop and remake same recipe at no cost; new condition, no speed bonus; no duplicate rewards.
 - [x] Add waiting customer with greeting/wave and received box, three animated birds and quiet bird/dog sound effects (existing mute option).
 - [x] All 57 tests pass, including rendering paths, sidewalk route geometry, collision/pickup/replacement and existing progress regression. Production build passes; 1.0 save format unchanged.
-- [ ] Physical iPad playtest: pedestrian/dog behavior, collision recovery on foot and all vehicles, dog sequence and same-order replacement, customer visibility, audio mute, smooth gameplay and offline save/restore.
-- **Gate:** 1.1 release candidate acceptance. No traffic, map expansion or further gameplay until Product Owner approval.
+- [x] Product Owner verified the iPad playtest and approved release 1.1 (2027-01-02). Individual offline checks and numerical FPS measurements were not supplied.
+- [x] Set package version to 1.1.0; retain gameplay, dependencies, storage format and deployment settings.
+- **Gate:** Release 1.1 accepted. No traffic, map expansion or further gameplay until Product Owner approval.
 
 ## Future backlog (not MVP)
 

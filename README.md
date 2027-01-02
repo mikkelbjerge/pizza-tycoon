@@ -2,7 +2,7 @@
 
 A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. Version 1.0.0 was approved by the Product Owner on 2027-01-02 and is the stable baseline, including the approved visual and interface polish, animations, sound effects and offline installation.
 
-The version 1.1 release candidate adds sidewalk pedestrians, dogs, birds and customer reactions while preserving 1.0 saved progress.
+Version 1.1 adds sidewalk pedestrians, dogs, birds and customer reactions while preserving 1.0 saved progress.
 
 ## Run locally
 

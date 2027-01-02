@@ -12,7 +12,7 @@ Read GAME.md (approved scope), ARCHITECTURE.md (technical constraints) and BACKL
 4. Maintain iPad Safari, landscape and touch compatibility. Support desktop testing. Reuse models and mechanics; use original low-poly art and avoid unnecessary assets.
 5. Add or update relevant automated tests. Run tests and the build; explicitly report any unverified manual/iPad checks.
 6. Review changed files for regressions and scope drift. Update only affected documentation and backlog status. Commit and push approved milestone changes after review. Keep deployment settings and repository visibility unchanged unless authorised.
-7. Report concise changes, test results, assumptions, issues and next task. Version 1.0 is the stable baseline on release/1.0.0. Version 1.1 living-neighbourhood scope is approved. Stop at the 1.1 iPad playtest checkpoint; obtain approval before further features or release. Preserve existing saved progress.
+7. Report concise changes, test results, assumptions, issues and next task. Version 1.1 is approved and is the stable baseline on release/1.1.0; release/1.0.0 remains available. Stop at this checkpoint; obtain Product Owner approval before further features or releases. Preserve existing saved progress.
 
 ## Token discipline
 
