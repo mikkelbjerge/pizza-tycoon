@@ -1,4 +1,5 @@
 import { expect,it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { serviceWorkerSource } from '../scripts/offline.js';
 
@@ -27,4 +28,19 @@ it('precaches the full build, removes only old app caches, and serves offline un
   expect(claimed).toBe(true);
   expect(await trigger('fetch',{request:{method:'GET',mode:'navigate',url:scope}})).toEqual({path:'./index.html'});
   expect(await trigger('fetch',{request:{method:'GET',mode:'cors',url:scope+'assets/shader.js'}})).toEqual({path:'./assets/shader.js'});
+});
+
+
+it('ships the complete local shop texture set within a small download budget',()=>{
+  const dir=new URL('../public/textures/shop/',import.meta.url);
+  const names=readdirSync(dir).sort();
+  expect(names).toEqual(['brick.webp','checker.webp','fabric.webp','glaze.webp','menu.webp','sign.webp','steel.webp','stone.webp','wallpaper.webp','wood.webp','wordmark.webp']);
+  let bytes=0;
+  for(const name of names){
+    const file=readFileSync(new URL(name,dir));
+    expect(file.subarray(0,4).toString()).toBe('RIFF');
+    expect(file.subarray(8,12).toString()).toBe('WEBP');
+    bytes+=file.length;
+  }
+  expect(bytes).toBeLessThan(180*1024);
 });

@@ -75,13 +75,20 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Automated upgrade visibility, collision, entrance and mesh-budget checks; production build passes.
 - [x] Shop appearance approved by Product Owner (2027-01-02).
 - [ ] Physical iPad navigation, all upgrade appearances and performance verification not explicitly confirmed.
-- **Gate:** Further visual work (including more detailed graphics and textures) pending Product Owner decision. No gameplay expansion in this milestone.
+- **Gate:** Shop appearance approved; detailed texture concept subsequently approved. Other areas remain deferred.
 
 ## Post-release joystick fix
 
 - [x] Release movement when a drag approaches or leaves the screen edge, or when pointer/touch capture is interrupted. Preserve simultaneous camera touches and desktop inputs. Regression tests and production build pass.
 - [x] iPhone joystick fix verified by Product Owner (2027-01-02).
 - [ ] iPad controls regression check not explicitly confirmed.
+
+## 9. Detailed pizza shop visuals (approved 2027-01-02)
+
+- [x] Implement the cozy Italian pizzeria concept: illustrated pizza wallpaper inside only; red brick outside; consistent continuous 10×8 terracotta/ivory checkerboard; textured wood, tile, fabric, stone and metal; refined food trays, sign and menu; warm emissive details.
+- [x] Preserve existing layout, collision footprint, controls, save format and all five individual visual upgrades. Reusable compact original textures are cached offline. Tests and build pass.
+- [ ] Physical iPad acceptance: appearance from inside/outside, floor continuity, all upgrades and performance. Render verified via approximate software geometry preview; real device rendering not yet verified.
+- **Gate:** Product Owner approval before further visual work outside the pizza shop; no gameplay expansion.
 
 ## Future backlog (not MVP)
 

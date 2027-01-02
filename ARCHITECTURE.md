@@ -6,7 +6,7 @@
 - **Engine:** Babylon.js for 3D rendering, cameras, animation and built-in collision detection; simplified kinematic movement.
 - **Language/UI:** JavaScript ES modules, HTML, CSS.
 - **Tooling:** npm, Vite, Vitest, Git and GitHub.
-- **Assets:** Original low-poly procedural meshes; glTF/GLB for future imported models. Batch static visual meshes by material; retain separate colliders and dynamic upgrades.
+- **Assets:** Original low-poly procedural meshes; glTF/GLB for future imported models. Batch static visual meshes by material; retain separate colliders and dynamic upgrades. Shop uses original reusable, mipmapped WebP materials in `public/textures/shop/`, generated offline by `scripts/shop-textures.mjs`; no runtime authoring dependencies. Interior-only cladding planes and a single checkerboard floor preserve geometry and colliders.
 - **Persistence:** LocalStorage, one local save slot per browser/app storage context.
 - **Distribution:** GitHub Pages; manifest, Home Screen icons, service worker precaching every production build file (including shader chunks). Versioned cache scoped to the app; activate updates after existing tabs close. Offline play after initial caching over HTTPS or localhost.
 
@@ -58,7 +58,7 @@ pizza-tycoon/
 ## Quality constraints
 
 - Target 60 FPS; minimum acceptable 30 FPS on the target iPad during normal gameplay.
-- Use low-poly reusable geometry, simple lighting, limited shadows, minimal textures and simplified collision shapes.
+- Use low-poly reusable geometry, simple lighting, limited shadows, compact repeating textures and simplified collision shapes. Keep shop texture downloads below 180 KiB; retain existing mesh budgets.
 - Touch-first controls, landscape layout, readable HUD and no page scrolling during gameplay.
 - No tracking or external analytics. Cache required assets locally for offline release.
 - Unit-test game rules and state transitions with Vitest; manually test touch, camera, collisions, gameplay and performance on the physical iPad.

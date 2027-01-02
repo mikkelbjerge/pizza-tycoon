@@ -3,7 +3,7 @@ import { NullEngine } from '@babylonjs/core/Engines/nullEngine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createWorld } from '../src/world/world.js';
 import { createPlayer, distance } from '../src/player/player.js';
-import { customers, streets } from '../src/config/content.js';
+import { customers, streets, shop } from '../src/config/content.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 
 describe('Babylon world and movement', () => {
@@ -188,5 +188,41 @@ it('shows each shop upgrade independently without changing the solid shop footpr
   for(let i=0;i<50;i++)player.update(1/60,{x:0,y:-1,run:false},0,'rusty',()=>{});
   expect(player.position.z).toBeLessThan(-5);
   expect(Math.abs(player.position.x+12)).toBeLessThan(.65);
+  scene.dispose();engine.dispose();
+});
+
+
+it('keeps pizza wallpaper on inward-facing wall planes, brick outside and a continuous checkerboard after upgrades',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine),world=createWorld(scene);
+  const centre=new Vector3(shop.x,1.9,shop.z);
+  const paper=scene.meshes.filter(m=>m.material?.diffuseTexture?.name==='shop:wallpaper');
+  expect(paper).toHaveLength(3);
+  for(const mesh of paper){
+    const normal=Vector3.TransformNormal(Vector3.FromArray(mesh.getVerticesData('normal')),mesh.computeWorldMatrix(true));
+    expect(Vector3.Dot(normal,centre.subtract(mesh.position))).toBeGreaterThan(0);
+    expect(mesh.material.backFaceCulling).toBe(true);
+    expect(mesh.checkCollisions).toBe(false);
+    expect(mesh.getTotalVertices()).toBe(4);
+  }
+  const walls=['shop back','shop left','shop right'].map(name=>scene.getMeshByName(name));
+  const floor=scene.meshes.filter(m=>m.material?.diffuseTexture?.name==='shop:checker');
+  expect(floor).toHaveLength(1);
+  expect(floor[0].name).toBe('continuous checkerboard');
+  const uv=Array.from(floor[0].getVerticesData('uv'));
+  expect(new Set(uv.filter((_,i)=>i%2===0))).toEqual(new Set([0,5]));
+  expect(new Set(uv.filter((_,i)=>i%2===1))).toEqual(new Set([0,4]));
+  const bounds=floor[0].getBoundingInfo().boundingBox;
+  expect(bounds.extendSize.x).toBeCloseTo(5);
+  expect(bounds.extendSize.z).toBeCloseTo(4);
+  for(const purchased of [[],['sign','counter','oven','renovation','expansion']]){
+    world.setUpgrades({day:20,purchased});
+    for(const wall of walls){
+      expect(wall.material.diffuseTexture.name).toBe('shop:brick');
+      expect(wall.checkCollisions).toBe(true);
+    }
+    expect(paper.every(m=>m.material.diffuseTexture.name==='shop:wallpaper')).toBe(true);
+    expect(floor[0].material.diffuseTexture.name).toBe('shop:checker');
+    expect(floor[0].isEnabled()).toBe(true);
+  }
   scene.dispose();engine.dispose();
 });
