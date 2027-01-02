@@ -1,3 +1,4 @@
+import { version } from '../../package.json';
 import { paintPizza, paintIngredient } from './pizza-art.js';
 import { doughs, sauces, toppings, upgrades, rules, vehicles, availableIngredients } from '../config/content.js';
 const $=id=>document.getElementById(id);
@@ -37,7 +38,7 @@ export function createUI(game, onChange, onModal, settings, feedback, testing=nu
       '<p class="note">Pinch apart or scroll up to zoom in all the way to first person. Pinch together or scroll down to zoom out.</p>'+
       (document.documentElement.dataset.offlineReady==='true'?'<p class="note">✓ Ready for offline play on this device.</p>':'')+
       (testing?'<section class="challenge"><h3>Upgrade testing</h3><p class="note">'+(testing.active?'Test progress is separate from your normal game. Reset to make all upgrades available for purchase again.':'Open a separate test profile at day 20 with all upgrades available and enough coins to buy them. Your normal saved progress stays unchanged.')+'</p><p class="note">Switching profiles restarts any unfinished order.</p><div class="foot"><button class="secondary" id="switchTest">'+(testing.active?'Return to normal game':'Enter test mode')+'</button>'+(testing.active?'<button class="secondary" id="resetTest">Reset test progress</button>':'')+'</div></section>':'')+
-      '<p id="cameraSaveStatus" class="note" role="status"></p><div class="foot"><button id="resume">Resume game</button></div>', 'options');
+      '<p id="cameraSaveStatus" class="note" role="status"></p><div class="foot"><small class="note">Version '+version+'</small><button id="resume">Resume game</button></div>', 'options');
     for (const name of ['invertHorizontal', 'invertVertical']) {
       const toggle=$(name);
       toggle.checked=settings.values[name];

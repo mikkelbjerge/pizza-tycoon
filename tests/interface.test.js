@@ -1,3 +1,4 @@
+import { version } from '../package.json';
 import { afterEach, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createUI } from '../src/ui/interface.js';
@@ -86,8 +87,9 @@ it('shows upgrade availability, objective meters and daily closure without chang
 });
 
 it('retains independently adjustable camera and sound options',()=>{
-  const {ui,get,settings,feedback,onModal}=setup();
+  const {ui,panel,get,settings,feedback,onModal}=setup();
   ui.optionsPanel();
+  expect(panel.innerHTML).toContain('Version '+version);
   get('invertHorizontal').checked=true;get('invertHorizontal').onchange();
   get('invertVertical').checked=true;get('invertVertical').onchange();
   get('soundEnabled').checked=false;get('soundEnabled').onchange();

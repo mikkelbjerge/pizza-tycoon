@@ -142,6 +142,7 @@ Version 1.0 approved by the Product Owner (2027-01-02). Checked items are implem
 ## 16. Upgrade testing utility (requested)
 
 - [x] Separate test profile, day 20, all upgrade requirements met and purchase funds; purchase through normal shop interface. Visible test HUD, reset and return in Options. Normal save untouched.
+- [x] Display the running package version in Options, including release-candidate suffix.
 - [ ] Physical iPad check: enter test mode, buy upgrades, reload, reset, return to unchanged normal save.
 - **Gate:** Verify utility before release 1.1.1.
 
