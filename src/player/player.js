@@ -1,4 +1,7 @@
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js';
+import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder.js';
+import { createSurfaceMaterials } from '../world/shop-materials.js';
+import { batchRigidParts } from '../world/rigid-parts.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import '@babylonjs/core/Collisions/collisionCoordinator.js';
@@ -11,36 +14,44 @@ export const distance = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
 
 export function createPlayer(world) {
   const { scene, box } = world;
+  const {surface,paint}=createSurfaceMaterials(scene,'delivery');
+  const cloth=(name,x,y,z,w,h,d,color,parent)=>paint(box(name,x,y,z,w,h,d,color,false,parent),surface('fabric',color),.16,.16);
+  function decal(name,y,z,w,h,id,parent){
+    const m=CreatePlane(name,{width:w,height:h},scene);m.parent=parent;
+    m.position.set(0,y,z);m.rotation.y=Math.PI;m.material=surface(id);return m;
+  }
   const body=CreateBox('player collider',{width:.7,height:1.55,depth:.7},scene);
   body.isVisible=false;body.position.set(shop.x,.8,shop.z+5);
   body.ellipsoid=new Vector3(.38,.75,.38);
   const avatar=new TransformNode('avatar',scene);
   const torso=new TransformNode('torso pivot',scene);torso.parent=avatar;torso.position.y=.73;
-  box('shirt',0,.32,0,.64,.65,.36,'#d94e39',false,torso);
-  box('apron',0,.25,.195,.44,.49,.07,'#fff0d6',false,torso);
-  box('apron pocket',0,.1,.24,.25,.13,.035,'#e4cbae',false,torso);
+  cloth('shirt',0,.32,0,.64,.65,.36,'#d94e39',torso);
+  cloth('apron',0,.25,.195,.44,.49,.07,'#fff0d6',torso);
+  cloth('apron pocket',0,.1,.24,.25,.13,.035,'#e4cbae',torso);
   box('head',0,1.62,0,.48,.48,.47,'#ecc098',false,avatar);
   box('hair',0,1.8,-.08,.49,.13,.33,'#674c3c',false,avatar);
-  box('cap',0,1.91,0,.58,.17,.53,'#d94e39',false,avatar);
-  box('cap brim',0,1.85,.29,.45,.065,.24,'#d94e39',false,avatar);
-  box('cap badge',0,1.94,.27,.15,.1,.02,'#fff0d6',false,avatar);
+  cloth('cap',0,1.91,0,.58,.17,.53,'#d94e39',avatar);
+  cloth('cap brim',0,1.85,.29,.45,.065,.24,'#d94e39',avatar);
+  decal('cap badge',1.927,.268,.14,.12,'badge',avatar);
   const knees=[];
   const legs=[-.17,.17].map(x=>{
     const leg=new TransformNode('hip',scene);leg.parent=avatar;leg.position.set(x,.76,0);
     const knee=new TransformNode('knee',scene);knee.parent=leg;knee.position.y=-.32;knees.push(knee);
-    box('thigh',0,-.15,0,.25,.32,.27,'#35566b',false,leg);
-    box('lower leg',0,-.13,0,.25,.31,.27,'#35566b',false,knee);
+    cloth('thigh',0,-.15,0,.25,.32,.27,'#35566b',leg);
+    cloth('lower leg',0,-.13,0,.25,.31,.27,'#35566b',knee);
     box('shoe',0,-.32,.045,.28,.18,.38,'#3f424b',false,knee);
     box('sole',0,-.4,.045,.29,.045,.39,'#f3e5cb',false,knee);return leg;
   });
   const arms=[-.43,.43].map(x=>{
     const arm=new TransformNode('shoulder',scene);arm.parent=avatar;arm.position.set(x,1.27,0);
-    box('sleeve',0,-.11,0,.24,.24,.26,'#d94e39',false,arm);
+    cloth('sleeve',0,-.11,0,.24,.24,.26,'#d94e39',arm);
     box('arm',0,-.34,0,.21,.23,.23,'#ecc098',false,arm);
     box('hand',0,-.51,0,.22,.16,.24,'#ecc098',false,arm);return arm;
   });
-  for (const x of [-.10,.10]) box('eye',x,1.65,.24,.046,.048,.02,'#35424a',false,avatar);
-  box('smile',0,1.52,.24,.105,.025,.02,'#8e5147',false,avatar);
+  decal('face',1.62,.241,.48,.48,'face',avatar);
+  decal('apron logo',.35,.233,.15,.15,'badge',torso);
+  for(const x of [-.25,.25])box('ear',x,1.61,0,.065,.13,.12,'#ecc098',false,avatar);
+  for(const node of [avatar,torso,...legs,...knees,...arms])batchRigidParts(node,['head']);
   const bike=createBicycle(world);bike.root.position.set(shop.bikeX,0,shop.bikeZ);
   let currentVehicle='rusty',firstPerson=false,mounted=false,speed=0,heading=0,collisionCooldown=0,walkCycle=0;
   function sync() {

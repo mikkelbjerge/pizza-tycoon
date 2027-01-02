@@ -102,9 +102,17 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 
 - [x] Warm daylight, cool sky fill and subtle distance haze. One filtered 1024px directional shadow map; selected buildings, trees, shop furniture, active character and vehicle cast shadows. Ground receives them; destination marker retains visibility.
 - [x] Keep day progression, geometry, controls and saved progress unchanged. Automated shadow configuration, render-path, mesh/collider and gameplay checks plus production build pass.
-- [ ] Physical iPad acceptance: shadow appearance and minimum 30 FPS during deliveries, walking, and zoom; real GPU rendering/performance not verified in development environment.
-- **Next:** Character and vehicle visuals, then interface polish, with approval at each checkpoint.
+- [x] Lighting visuals verified by Product Owner (2027-01-02); numerical iPad performance measurements not supplied.
+- **Gate:** Character and vehicle graphics authorised. Minimum 30 FPS verification remains pending.
+
+## 12. Character and vehicle visual polish (approved 2027-01-02)
+
+- [x] Textured delivery uniform, original friendly face and pizza branding. Diamond-frame bicycles, rusty/sport/electric accents, wheel rims and treads; refined scooter and car with matching delivery boxes.
+- [x] Batch rigid parts by material within animation pivots; retain existing colliders, wheel rotations, poses, controls, vehicle performance and progression. Six compact offline textures; 48 automated tests and build pass.
+- [ ] Physical iPad appearance, animations and performance verification.
+- **Next:** Interface polish after approval; no gameplay expansion.
 
 ## Future backlog (not MVP)
 
 World expansion and side missions; character customisation; additional vehicles, ingredients and shop upgrades; progressive operating costs/inventory; optional employee automation. Prioritise from playtesting rather than designing or implementing now.
+

@@ -36,7 +36,7 @@ export function createLighting(scene,world) {
   const characterParts=/^(shirt|head|cap|thigh|lower leg|shoe|sleeve|arm|hand|apron|frame|wheel|seat|pizza box|scooter deck|scooter front|scooter seat|car body|car roof|car cabin)$/;
   for(const node of ['avatar','vehicle']){
     const root=scene.getTransformNodeByName(node);
-    for(const mesh of root?.getChildMeshes()??[])if(characterParts.test(mesh.name))shadows.addShadowCaster(mesh,false);
+    for(const mesh of root?.getChildMeshes()??[])if(characterParts.test(mesh.name)||mesh.metadata?.partNames?.some(name=>characterParts.test(name)))shadows.addShadowCaster(mesh,false);
   }
   for(const mesh of scene.meshes){
     const marker=mesh.parent===world.marker;
