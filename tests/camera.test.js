@@ -7,8 +7,13 @@ class Target {
   style = {};
   classList = { toggle() {} };
   clientHeight = 600;
+  innerWidth = 800;
+  innerHeight = 400;
+  captured = new Set();
   addEventListener(name, fn) { this.callbacks[name] = fn; }
-  setPointerCapture() {}
+  setPointerCapture(id) { this.captured.add(id); }
+  hasPointerCapture(id) { return this.captured.has(id); }
+  releasePointerCapture(id) { this.captured.delete(id); }
   getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; }
   emit(name, event) { this.callbacks[name]?.(event); }
 }
@@ -19,11 +24,12 @@ function setup() {
   vi.stubGlobal('HTMLButtonElement', class {});
   const storage = { value: null, getItem() { return this.value; }, setItem(k,v) { this.value=v; } };
   const settings = createCameraSettings(storage);
-  const input = createInput(canvas, joystick, new Target(), new Target(), () => settings.values);
+  const knob = new Target();
+  const input = createInput(canvas, joystick, knob, new Target(), () => settings.values);
   const event = (name, id, x, y, type = 'touch') => canvas.emit(name, {
     pointerId:id, clientX:x, clientY:y, pointerType:type, button:0
   });
-  return { canvas, joystick, window, storage, settings, input, event };
+  return { canvas, joystick, knob, window, storage, settings, input, event };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -102,5 +108,63 @@ describe('camera controls', () => {
     const lookUp=updateCamera(close,{zoom:0,yaw:0,pitch:-10});
     const pose=cameraPose(p,false,lookUp);
     expect(pose.target.y).toBeGreaterThan(pose.position.y);
+  });
+});
+
+
+describe('joystick controls', () => {
+  const pointer = (id, x, y, type='touch') => ({pointerId:id, clientX:x, clientY:y, pointerType:type, button:0});
+  const touch = (id,x,y) => ({identifier:id,clientX:x,clientY:y});
+  function start(joystick,id=1) {
+    joystick.emit('pointerdown',pointer(id,80,50));
+    joystick.emit('touchstart',{changedTouches:[touch(id+100,80,50)]});
+  }
+  function stopped(input,joystick,knob,id=1) {
+    expect(input.sample(.1)).toMatchObject({x:0,y:0});
+    expect(knob.style.transform).toBe('');
+    expect(joystick.hasPointerCapture(id)).toBe(false);
+  }
+
+  it.each([[5,100],[795,100],[100,5],[100,395],[-20,100],[100,450]])('releases at screen edge (%s,%s) and accepts a new touch', (x,y) => {
+    const {input,joystick,window,knob}=setup();
+    start(joystick);
+    // Leaving the joystick itself does not stop movement.
+    window.emit('pointermove',pointer(1,150,50));
+    expect(input.sample(.1).x).toBe(1);
+    window.emit('pointermove',pointer(1,x,y));
+    stopped(input,joystick,knob);
+    window.emit('pointermove',pointer(1,80,50));
+    stopped(input,joystick,knob);
+    start(joystick,2);
+    expect(input.sample(.1).x).toBeGreaterThan(0);
+  });
+
+  it.each(['pointerup','pointercancel','pointerout','lostpointercapture','blur','resize'])('releases on %s without needing a joystick-local pointerup', name => {
+    const {input,joystick,window,knob}=setup();
+    start(joystick);
+    const target=name==='lostpointercapture'?joystick:window;
+    target.emit(name,{...pointer(1,80,50),relatedTarget:null});
+    stopped(input,joystick,knob);
+  });
+
+  it.each(['touchend','touchcancel','touchmove'])('handles Safari %s fallback without stopping on another finger', name => {
+    const {input,joystick,window,knob,event}=setup();
+    start(joystick);
+    event('pointerdown',2,300,120);
+    window.emit(name,{changedTouches:[touch(102,2,100)]});
+    window.emit('pointerup',pointer(2,300,120));
+    expect(input.sample(.1).x).toBeGreaterThan(0);
+    window.emit(name,{changedTouches:[touch(101,2,100)]});
+    stopped(input,joystick,knob);
+  });
+
+  it('handles a mouse drag with no pointer capture and releases outside the joystick', () => {
+    const {input,joystick,window,knob}=setup();
+    joystick.setPointerCapture=()=>{throw new Error('capture lost');};
+    joystick.emit('pointerdown',pointer(1,80,50,'mouse'));
+    window.emit('pointermove',pointer(1,150,50,'mouse'));
+    expect(input.sample(.1).x).toBe(1);
+    window.emit('pointerup',pointer(1,150,50,'mouse'));
+    stopped(input,joystick,knob);
   });
 });

@@ -1,21 +1,59 @@
 export function createInput(canvas, joystick, knob, runButton, settings = () => ({})) {
   const keys = new Set();
   const cameraPointers = new Map();
-  let pointer = null, x = 0, y = 0, yaw = 0, pitch = 0, zoom = 0, running = false, interact = false;
+  let pointer = null, pointerType = null, touchId = null;
+  let x = 0, y = 0, yaw = 0, pitch = 0, zoom = 0, running = false, interact = false;
+  function releaseJoystick() {
+    const id = pointer;
+    pointer = pointerType = touchId = null;
+    x = y = 0; knob.style.transform = '';
+    if (id !== null && joystick.hasPointerCapture(id)) joystick.releasePointerCapture(id);
+  }
   function reset() {
-    pointer = null; cameraPointers.clear(); x = y = yaw = pitch = zoom = 0;
-    keys.clear(); interact = false; knob.style.transform = '';
+    releaseJoystick(); cameraPointers.clear(); yaw = pitch = zoom = 0;
+    keys.clear(); interact = false;
+  }
+  function nearScreenEdge(e) {
+    // Stop before iOS can take over a touch at a system-gesture edge.
+    const margin = pointerType === 'touch' ? 8 : 0;
+    return e.clientX <= margin || e.clientY <= margin ||
+      e.clientX >= window.innerWidth-margin || e.clientY >= window.innerHeight-margin;
   }
   function joystickMove(e) {
+    if (nearScreenEdge(e)) { releaseJoystick(); return; }
     const r=joystick.getBoundingClientRect(), radius=r.width*.36;
     const dx=(e.clientX-r.left-r.width/2)/radius, dy=(e.clientY-r.top-r.height/2)/radius;
     const norm=Math.max(1,Math.hypot(dx,dy));
     x=dx/norm; y=-dy/norm;
     knob.style.transform='translate('+x*radius+'px,'+(-y*radius)+'px)';
   }
-  joystick.addEventListener('pointerdown', e=>{ if(pointer!==null)return; pointer=e.pointerId; joystick.setPointerCapture(pointer);joystickMove(e); });
-  joystick.addEventListener('pointermove', e=>{ if(e.pointerId===pointer)joystickMove(e); });
-  for(const event of ['pointerup','pointercancel','lostpointercapture']) joystick.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;x=y=0;knob.style.transform='';}});
+  joystick.addEventListener('pointerdown', e=>{
+    if(pointer!==null || (e.pointerType==='mouse' && e.button!==0))return;
+    pointer=e.pointerId; pointerType=e.pointerType;
+    // Global listeners still work if Safari has already lost pointer capture.
+    try { joystick.setPointerCapture(pointer); } catch { /* capture unavailable */ }
+    joystickMove(e);
+  });
+  window.addEventListener('pointermove', e=>{ if(e.pointerId===pointer)joystickMove(e); }, true);
+  const endPointer = e=>{ if(e.pointerId===pointer)releaseJoystick(); };
+  for(const event of ['pointerup','pointercancel']) window.addEventListener(event,endPointer,true);
+  joystick.addEventListener('lostpointercapture',endPointer);
+  window.addEventListener('pointerout',e=>{ if(e.relatedTarget===null)endPointer(e); },true);
+  window.addEventListener('resize',releaseJoystick);
+
+  // Safari can terminate a touch without delivering its matching pointer event.
+  // Track only the finger that began on this joystick, not camera touches.
+  joystick.addEventListener('touchstart',e=>{ if(touchId===null)touchId=e.changedTouches[0]?.identifier??null; },{passive:true});
+  window.addEventListener('touchmove',e=>{
+    if(pointerType!=='touch' || touchId===null)return;
+    const touch=Array.from(e.changedTouches).find(t=>t.identifier===touchId);
+    if(touch && nearScreenEdge(touch))releaseJoystick();
+  },{capture:true,passive:true});
+  for(const event of ['touchend','touchcancel']) window.addEventListener(event,e=>{
+    if(touchId!==null && Array.from(e.changedTouches).some(t=>t.identifier===touchId)){
+      if(pointerType==='touch')releaseJoystick();else touchId=null;
+    }
+  },{capture:true,passive:true});
 
   const pointerPosition = e => ({ x: e.clientX, y: e.clientY, type: e.pointerType });
   function pinchDistance() {

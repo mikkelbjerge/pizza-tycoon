@@ -73,8 +73,14 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Improve the storefront, interior and equipment with original blocky low-poly details. Keep the open entrance, gameplay layout and collision footprint.
 - [x] Give each of the five existing shop upgrades distinct visible improvements without changing progression, save format or prices.
 - [x] Automated upgrade visibility, collision, entrance and mesh-budget checks; production build passes.
-- [ ] Verify on physical iPad: shop readability, navigation, upgrade appearances and performance.
-- **Gate:** Shop visual approval before work on neighbourhood, lighting, characters, vehicles or interface polish. No gameplay expansion in this milestone.
+- [x] Shop appearance approved by Product Owner (2027-01-02).
+- [ ] Physical iPad navigation, all upgrade appearances and performance verification not explicitly confirmed.
+- **Gate:** Further visual work (including more detailed graphics and textures) pending Product Owner decision. No gameplay expansion in this milestone.
+
+## Post-release joystick fix
+
+- [x] Release movement when a drag approaches or leaves the screen edge, or when pointer/touch capture is interrupted. Preserve simultaneous camera touches and desktop inputs. Regression tests and production build pass.
+- [ ] Verify on physical iPhone: drag off each screen edge and re-engage joystick; check simultaneous camera movement. Check iPad controls for regression.
 
 ## Future backlog (not MVP)
 
