@@ -117,8 +117,16 @@ Milestones 1–7 are authorised. Checked items are implemented. The Product Owne
 - [x] Unified pizzeria palette and high-contrast HUD; progress bars for orders, pizza condition, daily objectives and achievements; prominent shop activities, visible upgrade costs, requirements and ownership, selected ingredients and delivery rewards.
 - [x] Responsive menu layouts, safe-area spacing, touch targets of at least 44 px, sticky pizza actions and scrollable long menus. Preserve gameplay, controls, settings, saved data and all existing actions.
 - [x] Automated UI event-flow, progression and settings checks; all 51 tests and production build pass.
-- [ ] Verify actual iPad/iPhone interface appearance, tap targets, scrolling, HUD legibility and sustained performance; no visual browser preview available in development environment.
-- **Gate:** Interface acceptance, then final release regression/installation checks. Do not introduce new content without approval.
+- [x] Interface update verified by Product Owner (2027-01-02); numerical device performance measurements not supplied.
+- **Gate:** Interface accepted; proceed to final release checks.
+
+## 14. Final release checks
+
+- [x] All 52 automated tests pass, including 63 deliveries through day 21 with saves reloaded after deliveries, purchases and day transitions, all upgrades purchased and no duplicate delivery rewards.
+- [x] Production build passes; all 78 files (1.92 MiB) precached; manifest, icon dimensions and all three texture budgets verified. Deployed interface loads; cloud browser lacks WebGL, so no live 3D performance check was possible there.
+- [ ] Physical iPad: confirm controls, pizza art, delivering, upgrade visibility and smooth performance (minimum 30 FPS if measured).
+- [ ] Install / update from Safari, launch from Home Screen offline, complete an order, restart and verify saved progress (without clearing existing website data).
+- **Gate:** Final physical-device regression/installation acceptance. Freeze approved scope; future features require Product Owner prioritisation.
 
 ## Future backlog (not MVP)
 

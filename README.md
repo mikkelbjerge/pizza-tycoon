@@ -1,6 +1,6 @@
 # Pizza Tycoon
 
-A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. The release adds original low-poly art, animations, sound effects and offline installation. Final iPad acceptance was approved with one minor visual issue; original pizza/ingredient artwork has since replaced the baking placeholders. iPad verification of the new art is pending.
+A single-player, original low-poly pizza delivery tycoon for iPad Safari. Core and expanded gameplay were approved on iPad. The release candidate includes the approved visual and interface polish, animations, sound effects and offline installation.
 
 ## Run locally
 
@@ -39,6 +39,12 @@ In GitHub repository Settings → Pages, select GitHub Actions as the publishing
 4. Saved progress belongs to the browser or installed app storage context. Home Screen installation may start a separate save; do not clear website data. The OS may evict local storage/caches.
 5. For updates, close all running game windows and reopen while online. The next launch uses the new cached build.
 
-The Product Owner completed the final iPad acceptance test and accepted the release with minor visual polish; the pizza artwork update awaits iPad confirmation. The development server is not an offline build; service workers require HTTPS or localhost.
+## Final iPad regression check
+
+- Launch the current online build; verify pizza preparation, delivery, joystick/camera, shop upgrades and smooth motion (minimum 30 FPS target).
+- Install or update from Safari as above. With Wi-Fi and cellular data off, complete one order in the Home Screen app. Close and reopen the app; check that coins and completed orders persist.
+- Report any new bugs and confirm the checks. The final physical-device verification remains pending; automated tests and the complete precache audit pass.
+
+The development server is not an offline build; service workers require HTTPS or localhost.
 
 See GAME.md, ARCHITECTURE.md, AGENTS.md and BACKLOG.md for the source of truth.

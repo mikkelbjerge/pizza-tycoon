@@ -12,7 +12,7 @@ Read GAME.md (approved scope), ARCHITECTURE.md (technical constraints) and BACKL
 4. Maintain iPad Safari, landscape and touch compatibility. Support desktop testing. Reuse models and mechanics; use original low-poly art and avoid unnecessary assets.
 5. Add or update relevant automated tests. Run tests and the build; explicitly report any unverified manual/iPad checks.
 6. Review changed files for regressions and scope drift. Update only affected documentation and backlog status. Commit and push approved milestone changes after review. Keep deployment settings and repository visibility unchanged unless authorised.
-7. Report concise changes, test results, assumptions, issues and next task. Stop at the interface visual checkpoint; obtain acceptance before further visual work or future features.
+7. Report concise changes, test results, assumptions, issues and next task. Interface acceptance recorded; stop at final physical-device release verification. Obtain approval before further visual work or future features.
 
 ## Token discipline
 

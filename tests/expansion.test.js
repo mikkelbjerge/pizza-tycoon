@@ -102,3 +102,41 @@ describe('content expansion',()=>{
     expect(restored.progress.vehicle).toBe('sport');
   });
 });
+
+it('restores persisted progress at every milestone through day 21 with purchased upgrades',()=>{
+  const storage={value:null,getItem(){return this.value;},setItem(k,v){this.value=v;}};
+  const restore=()=>createGame(loadProgress(storage),p=>expect(saveProgress(storage,p)).toBe(true));
+  let game=restore();
+  function reload(){
+    const saved=game.progress;game=restore();
+    expect(game.progress).toEqual(saved);
+    expect(game.phase).toBe('ready');
+  }
+  for(let day=1;day<=21;day++){
+    expect(game.progress.day).toBe(day);
+    for(let i=0;i<3;i++){
+      const index=i%game.offers.length;
+      expect(game.selectOrder(index)).toBe(true);
+      expect(game.bake(game.order)).toBe(true);
+      game.tick(24+i*12);
+      if(i===2)game.collision();
+      const before=game.progress.coins;
+      const result=game.deliver();
+      expect(game.progress.coins).toBe(before+result.total+result.bonus);
+      expect(game.deliver()).toBeNull();
+      reload();
+    }
+    for(const upgrade of upgrades){
+      if(upgrade.available(game.progress)&&!game.progress.purchased.includes(upgrade.id)&&game.progress.coins>=upgrade.price){
+        expect(game.buy(upgrade.id)).toBe(true);
+        reload();
+      }
+    }
+    expect(game.closeDay()).toBe(true);
+    reload();
+  }
+  expect(game.progress.day).toBe(22);
+  expect(game.progress.totalOrders).toBe(63);
+  expect(game.progress.completed).toContain('veteran');
+  expect([...game.progress.purchased].sort()).toEqual(upgrades.map(u=>u.id).sort());
+});
